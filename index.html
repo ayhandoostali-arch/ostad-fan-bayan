@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17243a">
+<title>استاد فن بیان سایه</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f7;color:#202b3c;font-family:Tahoma,Arial;line-height:1.9}
+header{background:#17243a;color:white;padding:22px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:23px}
+header p{margin:4px 0;color:#d4dbea;font-size:13px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #17243a0d}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:15px;margin:8px 0}
+.small{font-size:13px;color:#687487}
+button,select{font-family:inherit}
+button{border:0;border-radius:11px;padding:11px 15px;background:#b52f45;color:white;font-size:14px;cursor:pointer;margin:4px}
+button.secondary{background:#e9edf4;color:#26364d}
+button.dark{background:#17243a}
+button:disabled{opacity:.5}
+input[type=checkbox]{transform:scale(1.3);margin-left:9px}
+.progress{height:10px;background:#e8ebf1;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:#b52f45;transition:.3s}
+.day{border:1px solid #e3e7ed;border-radius:12px;padding:12px;margin:8px 0}
+.day.active{border:2px solid #b52f45;background:#fff9fa}
+.word{display:inline-block;background:#f0f2f7;padding:8px 12px;border-radius:9px;margin:4px;font-size:14px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+nav button{flex:1;min-width:85px}
+.hidden{display:none}
+#status{font-size:13px;color:#536176;margin-top:8px}
+textarea{width:100%;min-height:90px;border:1px solid #dce1e9;border-radius:10px;padding:12px;font-family:inherit}
+footer{text-align:center;color:#8791a0;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎙️ استاد فن بیان سایه</h1>
+<p>کلاس خصوصی صدا، فن بیان و گویندگی</p>
+<p>از صفر شروع کن؛ قدم‌به‌قدم پیش برو.</p>
+</header>
+
+<main>
+<section class="card">
+<h2>سلام، به کلاس خودت خوش آمدی!</h2>
+<p class="small">هدف ما: پیشرفت در فن بیان و گویندگی تا نوروز ۱۴۰۶</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText" class="small">۰ از ۷۲ تمرین انجام شده</p>
+</section>
+
+<nav>
+<button onclick="showPage('home')">خانه</button>
+<button class="secondary" onclick="showPage('lessons')">درس‌ها</button>
+<button class="secondary" onclick="showPage('warm')">گرم‌کردن صدا</button>
+<button class="secondary" onclick="showPage('voice')">ضبط ویس</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>📅 برنامه امروز</h2>
+<h3 id="todayTitle">درس امروز</h3>
+<p id="todayDesc" class="small"></p>
+<button onclick="showPage('lessons')">ورود به کلاس امروز</button>
+</div>
+<div class="card">
+<h2>🎯 هدف هفتگی</h2>
+<p>شش روز تمرین، از شنبه تا پنجشنبه</p>
+<p class="small">جمعه روز استراحت و مرور اختیاری است.</p>
+</div>
+<div class="card">
+<h2>📚 مسیر آموزشی</h2>
+<p>۱۲ هفته آموزش مرحله‌ای</p>
+<p class="small">هر هفته درس‌های تازه و آزمون پنجشنبه خواهی داشت.</p>
+</div>
+</section>
+
+<section id="lessons" class="hidden">
+<div class="card">
+<h2>برنامه ۱۲ هفته‌ای</h2>
+<label>انتخاب هفته:</label>
+<select id="weekSelect" onchange="renderWeek()" style="padding:10px;border-radius:9px;width:100%;margin:8px 0"></select>
+<h3 id="weekTitle"></h3>
+<p id="weekGoal" class="small"></p>
+<div id="days"></div>
+</div>
+</section>
+
+<section id="warm" class="hidden">
+<div class="card">
+<h2>🔥 گرم‌کردن صدا</h2>
+<p class="small">قبل از تمرین گویندگی، این حرکات را آرام و بدون فشار انجام بده.</p>
+<div class="day">
+<h3>۱. آرام‌سازی بدن و فک</h3>
+<p>شانه‌ها را آرام کن. فک را بدون فشار باز و بسته کن. ۳۰ ثانیه.</p>
+</div>
+<div class="day">
+<h3>۲. تنفس آرام</h3>
+<p>از بینی آرام نفس بگیر و به‌آرامی بیرون بده. پنج مرتبه. نفس را حبس نکن.</p>
+</div>
+<div class="day">
+<h3>۳. لرزش لب</h3>
+<p>لب‌ها را شل نگه دار و با خروج آرام هوا صدای «بِررر» ایجاد کن. سه بار کوتاه.</p>
+</div>
+<div class="day">
+<h3>۴. صدای هوم</h3>
+<p>با دهان بسته، خیلی آرام صدای «مممم» بگو. پنج مرتبه کوتاه.</p>
+</div>
+<div class="day">
+<h3>۵. خواندن آرام</h3>
+<p>یک جمله ساده را با صدای راحت و طبیعی بخوان. از بلند کردن اجباری صدا خودداری کن.</p>
+</div>
+<p class="small">اگر درد، گرفتگی یا ناراحتی در گلو احساس کردی، تمرین را متوقف کن. گرم‌کردن نباید به صدا فشار بیاورد.</p>
+</div>
+</section>
+
+<section id="voice" class="hidden">
+<div class="card">
+<h2>🎤 استودیوی ضبط صدای من</h2>
+<p>متن زیر را بخوان و صدایت را ضبط کن:</p>
+<div class="day">
+«سلام، وقت شما بخیر. من در حال یادگیری فن بیان هستم. می‌خواهم واضح، شمرده و با اعتمادبه‌نفس صحبت کنم. هر روز تمرین می‌کنم تا گوینده بهتری شوم.»
+</div>
+<button id="recordBtn" onclick="startRecording()">شروع ضبط</button>
+<button id="stopBtn" class="secondary" onclick="stopRecording()" disabled>پایان ضبط</button>
+<p id="status">برای شروع ضبط، دکمه را بزن.</p>
+<audio id="player" controls class="hidden" style="width:100%;margin-top:12px"></audio>
+<a id="download" class="hidden" download="تمرین-فن-بیان.webm">دانلود صدای ضبط‌شده</a>
+<p class="small">در این نسخه می‌توانی صدایت را ضبط و گوش کنی. برای نگهداری، فایل صوتی را دانلود کن.</p>
+</div>
+<div class="card">
+<h2>📝 یادداشت تمرین من</h2>
+<textarea id="notes" placeholder="امروز چه چیزی یاد گرفتم؟ کدام کلمه برایم سخت بود؟"></textarea>
+<button onclick="saveNotes()">ذخیره یادداشت</button>
+<p id="noteStatus" class="small"></p>
+</div>
+<div class="card">
+<h2>ارزیابی استاد</h2>
+<p class="small">این نسخه هنوز به سرویس تحلیل هوشمند صدا متصل نیست. فایل ضبط‌شده را می‌توانی در گفتگو ارسال کنی تا تلفظ، سرعت، مکث و وضوح گفتارت بررسی شود.</p>
+</div>
+</section>
+
+<footer>استاد فن بیان سایه | نسخه آموزشی ۱</footer>
+</main>
+
+<script>
+const weeks=[
+["آشنایی با صدا","شناخت صدای طبیعی و آزمون اولیه"],
+["تنفس و گرم‌کردن","آماده‌سازی آرام صدا"],
+["تلفظ حروف","واضح ادا کردن صداها"],
+["کلمات سخت","تمرین زبان‌گردان"],
+["روان‌گویی","کاهش تپق و مکث‌های نامناسب"],
+["سرعت و مکث","شمرده و قابل فهم صحبت کردن"],
+["لحن و احساس","تغییر لحن و تأکید درست"],
+["صداسازی","گویندگی با صدای طبیعی و رسا"],
+["اجرای تبلیغات","معرفی کالا و خواندن متن تبلیغاتی"],
+["بداهه‌گویی","صحبت بدون متن آماده"],
+["سخنرانی","صحبت در جمع و ساختار سخنرانی"],
+["آزمون نهایی","مرور و ارزیابی آموخته‌ها"]
+];
+const dayNames=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه"];
+const dayTasks=[
+["آزمون یا تمرین اولیه","یک دقیقه درباره خودت صحبت کن و صدایت را ضبط کن."],
+["گرم‌کردن و تنفس","تمرین تنفس آرام، لرزش لب و صدای هوم را انجام بده."],
+["تلفظ و وضوح","یک متن کوتاه را آهسته و واضح بخوان."],
+["تمرین کلمات","کلمات و عبارت‌های دشوار را آرام تکرار کن."],
+["لحن و اجرا","یک متن را با مکث و تأکید مناسب بخوان."],
+["آزمون هفتگی","یک ویس یک دقیقه‌ای ضبط کن و با تمرین قبلی مقایسه کن."]
+];
+let completed=JSON.parse(localStorage.getItem("sayehDone")||"[]");
+let weekIndex=0;
+function showPage(id){
+["home","lessons","warm","voice"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+}
+function updateProgress(){
+document.getElementById("bar").style.width=(completed.length/72*100)+"%";
+document.getElementById("progressText").textContent=completed.length+" از ۷۲ تمرین انجام شده";
+}
+function renderWeek(){
+weekIndex=Number(document.getElementById("weekSelect").value);
+document.getElementById("weekTitle").textContent="هفته "+(weekIndex+1)+": "+weeks[weekIndex][0];
+document.getElementById("weekGoal").textContent="هدف: "+weeks[weekIndex][1];
+let html="";
+dayNames.forEach((name,i)=>{
+let key=weekIndex+"-"+i;
+let done=completed.includes(key);
+html+=`<div class="day">
+<h3>${name} ${done?"✅":""}</h3>
+<strong>${dayTasks[i][0]}</strong>
+<p class="small">${weekIndex===0?dayTasks[i][1]:getTask(weekIndex,i)}</p>
+<label><input type="checkbox" ${done?"checked":""} onchange="toggleDone('${key}',this.checked)"> تمرین این روز را انجام دادم</label>
+</div>`;
+});
+document.getElementById("days").innerHTML=html;
+updateProgress();
+}
+function getTask(w,d){
+const topics=[
+["یک دقیقه درباره صدایت صحبت کن.","تنفس آرام را تمرین کن.","حروف را واضح ادا کن.","کلمات دشوار را آرام تکرار کن.","متن کوتاه را شمرده بخوان.","ویس هفتگی ضبط کن."],
+["تمرین معرفی خود.","تنفس بدون فشار.","تمرین حروف ب و پ.","عبارت‌های سخت را تکرار کن.","سرعت خواندن را کنترل کن.","آزمون هفتگی ضبط کن."]
+];
+let pool=topics[w%2];
+return pool[d]+" موضوع این هفته: "+weeks[w][0];
+}
+function toggleDone(key,value){
+if(value&&!completed.includes(key))completed.push(key);
+if(!value)completed=completed.filter(x=>x!==key);
+localStorage.setItem("sayehDone",JSON.stringify(completed));
+renderWeek();
+}
+const select=document.getElementById("weekSelect");
+weeks.forEach((w,i)=>{
+let o=document.createElement("option");o.value=i;o.textContent="هفته "+(i+1)+" - "+w[0];select.appendChild(o);
+});
+function getDay(){
+let d=new Date().getDay();
+return d===6?0:d===0?1:d===1?2:d===2?3:d===3?4:d===4?5:6;
+}
+let today=getDay();
+document.getElementById("todayTitle").textContent=today===6?"جمعه؛ روز استراحت":dayNames[today]+"؛ "+dayTasks[today][0];
+document.getElementById("todayDesc").textContent=today===6?"امروز استراحت کن یا تمرین‌های قبلی را مرور کن.":dayTasks[today][1];
+updateProgress();
+renderWeek();
+let recorder,chunks=[];
+async function startRecording(){
+try{
+let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+recorder=new MediaRecorder(stream);
+chunks=[];
+recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+recorder.onstop=()=>{
+let blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+let url=URL.createObjectURL(blob);
+let player=document.getElementById("player");
+player.src=url;player.classList.remove("hidden");
+let link=document.getElementById("download");
+link.href=url;link.classList.remove("hidden");
+stream.getTracks().forEach(t=>t.stop());
+document.getElementById("status").textContent="ضبط تمام شد. صدایت را گوش کن یا دانلود کن.";
+};
+recorder.start();
+document.getElementById("recordBtn").disabled=true;
+document.getElementById("stopBtn").disabled=false;
+document.getElementById("status").textContent="در حال ضبط صدا...";
+}catch(e){document.getElementById("status").textContent="دسترسی به میکروفون ممکن نشد. اجازه استفاده از میکروفون را فعال کن.";}
+}
+function stopRecording(){
+if(recorder&&recorder.state!=="inactive")recorder.stop();
+document.getElementById("recordBtn").disabled=false;
+document.getElementById("stopBtn").disabled=true;
+}
+document.getElementById("notes").value=localStorage.getItem("sayehNotes")||"";
+function saveNotes(){
+localStorage.setItem("sayehNotes",document.getElementById("notes").value);
+document.getElementById("noteStatus").textContent="یادداشت ذخیره شد.";
+}
+</script>
+</body>
+</html>
