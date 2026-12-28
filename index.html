@@ -545,5 +545,84 @@ $("recordBtn").disabled=false;
 updateProgress();
 renderWeeks();
 </script>
+
+<script>
+(function(){
+  const area=document.getElementById("lessonArea");
+  if(!area || document.getElementById("inlineRecorder")) return;
+
+  const panel=document.createElement("div");
+  panel.id="inlineRecorder";
+  panel.className="card";
+  panel.innerHTML=`
+    <h2>ضبط اجرای همین درس</h2>
+    <p>متن تمرین را بخوان و هم‌زمان صدایت را ضبط کن.</p>
+    <button id="inlineStart">شروع ضبط</button>
+    <button id="inlineStop" class="secondary" disabled>پایان ضبط</button>
+    <p id="inlineStatus" class="small">آماده ضبط هستی؟</p>
+    <audio id="inlinePlayer" controls style="display:none;width:100%"></audio>
+    <p><a id="inlineDownload" style="display:none" download>دانلود صدای این جلسه</a></p>
+  `;
+  const note=area.querySelector("#lessonNote");
+  note.parentElement.insertBefore(panel,note);
+
+  let recorder=null, chunks=[], stream=null, url=null;
+
+  document.getElementById("inlineStart").onclick=async function(){
+    try{
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+        throw new Error("microphone");
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks=[];
+      recorder=new MediaRecorder(stream);
+      recorder.ondataavailable=e=>{
+        if(e.data && e.data.size) chunks.push(e.data);
+      };
+      recorder.onstop=()=>{
+        const blob=new Blob(chunks,{type:recorder.mimeType || "audio/webm"});
+        if(url) URL.revokeObjectURL(url);
+        url=URL.createObjectURL(blob);
+        const player=document.getElementById("inlinePlayer");
+        player.src=url;
+        player.style.display="block";
+        const link=document.getElementById("inlineDownload");
+        link.href=url;
+        link.download="sayeh-lesson-"+(window.currentLessonNumber || "voice")+".webm";
+        link.style.display="inline-block";
+        document.getElementById("inlineStatus").textContent="ضبط تمام شد؛ صدایت را گوش بده.";
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      recorder.start();
+      this.disabled=true;
+      document.getElementById("inlineStop").disabled=false;
+      document.getElementById("inlineStatus").textContent="در حال ضبط... متن درس را بخوان.";
+    }catch(e){
+      document.getElementById("inlineStatus").textContent="دسترسی میکروفون داده نشد؛ اجازه میکروفون مرورگر را بررسی کن.";
+    }
+  };
+
+  document.getElementById("inlineStop").onclick=function(){
+    if(recorder && recorder.state!=="inactive"){
+      recorder.stop();
+      this.disabled=true;
+      document.getElementById("inlineStart").disabled=false;
+    }
+  };
+
+  const oldOpen=window.openLesson;
+  if(typeof oldOpen==="function"){
+    window.openLesson=function(index){
+      oldOpen(index);
+      window.currentLessonNumber=index+1;
+      document.getElementById("inlineStatus").textContent="آماده ضبط جلسه "+(index+1);
+      document.getElementById("inlinePlayer").style.display="none";
+      document.getElementById("inlineDownload").style.display="none";
+    };
+  }
+})();
+</script>
 </body>
+</html>
+
+</body
 </html>
