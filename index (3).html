@@ -3,45 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
 <title>استاد فن بیان سایه</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial,sans-serif}
-header{background:#172554;color:white;padding:22px 15px;text-align:center}
-header h2{margin:0 0 8px}
-header p{margin:0;font-size:13px}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:white;border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial}
+header{background:#172554;color:white;text-align:center;padding:20px}
+main{max-width:650px;margin:auto;padding:14px}
+.card{background:white;border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
 h3{margin-top:0}
-button,select{font-family:inherit;font-size:14px;border:0;border-radius:11px;padding:13px;margin:4px 0;cursor:pointer}
+button,select{font-family:inherit;font-size:14px;border:0;border-radius:10px;padding:12px;margin:4px;cursor:pointer}
 button{background:#1d4ed8;color:white}
-button:disabled{opacity:.45}
 .secondary{background:#e2e8f0;color:#172554}
 .record{background:#dc2626;width:100%;font-size:17px}
 .play{background:#15803d}
-textarea{width:100%;min-height:145px;border:1px solid #cbd5e1;border-radius:12px;padding:13px;font:16px/2 Tahoma;resize:vertical}
 select{background:#e2e8f0;width:100%}
-.row{display:flex;gap:7px;flex-wrap:wrap}
+textarea{width:100%;min-height:160px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:16px/2 Tahoma}
+.row{display:flex;flex-wrap:wrap}
 .row button{flex:1}
-#status{text-align:center;padding:12px;color:#475569;font-size:14px}
-#timer{text-align:center;font-size:28px;font-weight:bold;margin:10px}
+.small{font-size:13px;line-height:2;color:#64748b}
+#status{text-align:center;padding:10px}
+#timer{text-align:center;font-size:27px;font-weight:bold}
 .progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
 #bar{height:100%;width:0;background:#16a34a}
-.small{font-size:12px;color:#64748b;line-height:2}
 </style>
 </head>
 <body>
 <header>
 <h2>استاد فن بیان سایه</h2>
-<p>کلاس خصوصی صدا، فن بیان و گویندگی</p>
-<p>هدف: پیشرفت تا نوروز ۱۴۰۶</p>
+<p>آموزش صدا، فن بیان و گویندگی</p>
+<p>هدف: پیشرفت تا نوروز</p>
 </header>
-
 <main>
 <div class="card">
-<h3>برنامه تمرین من</h3>
-<div id="count">۰ از ۷۲ تمرین انجام شده</div>
+<h3>پیشرفت دوره</h3>
+<div id="count">۰ از ۷۲ جلسه انجام شده</div>
 <div class="progress"><div id="bar"></div></div>
 </div>
 
@@ -55,14 +50,14 @@ select{background:#e2e8f0;width:100%}
 <p class="small">متن را با صدای رسا، آرام و شمرده بخوان. سپس صدایت را ضبط کن.</p>
 <textarea id="practiceText"></textarea>
 <div class="row">
-<button class="secondary" onclick="resetText()">بازگرداندن متن اصلی</button>
+<button class="secondary" onclick="resetText()">متن اصلی</button>
 <button onclick="completeLesson()">ثبت انجام تمرین ✓</button>
 </div>
 </div>
 
 <div class="card">
 <h3>ضبط صدای تمرین</h3>
-<div id="status">برای شروع، اجازه استفاده از میکروفون را بده.</div>
+<div id="status">برای شروع ضبط، اجازه میکروفون را بده.</div>
 <div id="timer">۰۰:۰۰</div>
 <button class="record" id="recordBtn" onclick="recordToggle()">🎙️ شروع ضبط</button>
 <div class="row">
@@ -70,12 +65,11 @@ select{background:#e2e8f0;width:100%}
 <button class="secondary" id="saveBtn" onclick="saveAudio()" disabled>💾 ذخیره صدا</button>
 <button class="secondary" id="againBtn" onclick="resetRecording()" disabled>🔄 ضبط مجدد</button>
 </div>
-<audio id="audio" controls style="width:100%;margin-top:12px;display:none"></audio>
-<p class="small">صدای ضبط‌شده را می‌توانی گوش کنی و برای هر جلسه جداگانه ذخیره کنی.</p>
+<audio id="audio" controls style="width:100%;display:none;margin-top:10px"></audio>
 </div>
 
 <div class="card">
-<h3>تمرین‌های قبلی</h3>
+<h3>ضبط‌های ذخیره‌شده</h3>
 <div id="savedList" class="small">هنوز صدایی ذخیره نشده است.</div>
 </div>
 
@@ -85,56 +79,98 @@ select{background:#e2e8f0;width:100%}
 </main>
 
 <script>
-const texts=[
-["آشنایی با فن بیان","سلام. من تصمیم گرفته‌ام فن بیان خود را تقویت کنم. هر روز تمرین می‌کنم تا واضح‌تر، شمرده‌تر و با اعتمادبه‌نفس بیشتری صحبت کنم."],
-["تنفس صحیح","برای صحبت کردن درست، ابتدا آرام نفس می‌کشم. هنگام حرف زدن عجله نمی‌کنم و اجازه می‌دهم صدایم طبیعی و روان شنیده شود."],
-["تلفظ واضح","من کلمات را کامل و دقیق ادا می‌کنم. آرام صحبت می‌کنم و به تلفظ صحیح حروف و کلمات توجه دارم."],
-["شمرده صحبت کردن","برای اینکه مخاطب حرف‌های من را بهتر بفهمد، شمرده صحبت می‌کنم. بین جمله‌ها مکث کوتاهی دارم."],
-["قدرت صدا","صدای من باید رسا، واضح و طبیعی باشد. بدون فریاد زدن، کلمات را محکم و با انرژی بیان می‌کنم."],
+const lessons=[
+["شروع فن بیان","سلام. من تصمیم گرفته‌ام فن بیان خود را تقویت کنم. هر روز تمرین می‌کنم تا واضح‌تر، شمرده‌تر و با اعتمادبه‌نفس بیشتری صحبت کنم."],
+["تنفس و آرامش","قبل از صحبت آرام نفس می‌کشم. عجله نمی‌کنم و اجازه می‌دهم کلماتم طبیعی و روان شنیده شوند."],
+["تلفظ واضح","من کلمات را کامل و دقیق ادا می‌کنم. به تلفظ درست حروف توجه دارم و جمله‌ها را روشن بیان می‌کنم."],
+["شمرده صحبت کردن","برای اینکه مخاطب حرفم را بهتر بفهمد، شمرده صحبت می‌کنم. بین جمله‌ها مکث کوتاهی دارم."],
+["قدرت صدا","صدای من رسا و طبیعی است. بدون فریاد زدن، کلمات را محکم و با انرژی بیان می‌کنم."],
 ["اعتمادبه‌نفس","من می‌توانم با آرامش در جمع صحبت کنم. به موضوعی که بیان می‌کنم تسلط دارم و با اطمینان حرف می‌زنم."],
-["مکث و تأکید","در صحبت کردن از مکث‌های مناسب استفاده می‌کنم. روی کلمات مهم تأکید می‌کنم تا منظورم بهتر منتقل شود."],
-["داستان‌گویی","امروز می‌خواهم یک خاطره کوتاه را تعریف کنم. داستان را با شروع مناسب، توضیح روشن و پایان جذاب بیان می‌کنم."],
-["معرفی خود","سلام، من می‌خواهم خودم را معرفی کنم. به یادگیری علاقه دارم و برای بهتر شدن مهارت‌های ارتباطی خودم تلاش می‌کنم."],
-["صحبت در جمع","وقتی در جمع صحبت می‌کنم، آرامش خود را حفظ می‌کنم. به مخاطبان توجه می‌کنم و پیامم را واضح بیان می‌کنم."]
+["مکث درست","در صحبت کردن از مکث‌های مناسب استفاده می‌کنم. مکث به شنونده فرصت می‌دهد تا مفهوم حرفم را درک کند."],
+["تأکید روی کلمات","روی کلمات مهم تأکید می‌کنم تا منظورم بهتر منتقل شود. لحن من با مفهوم جمله هماهنگ است."],
+["معرفی خود","سلام. من به یادگیری علاقه دارم و برای بهتر شدن مهارت‌های ارتباطی خودم تلاش می‌کنم."],
+["صحبت در جمع","وقتی در جمع صحبت می‌کنم، آرامش خود را حفظ می‌کنم. به مخاطبان توجه می‌کنم و پیامم را واضح بیان می‌کنم."],
+["جمله‌بندی","فکرهایم را مرتب می‌کنم. هر جمله باید مفهوم روشنی داشته باشد و به موضوع اصلی ارتباط پیدا کند."],
+["خواندن با احساس","این متن را با احساس مناسب می‌خوانم. نه یکنواخت و نه اغراق‌آمیز؛ طبیعی و قابل فهم."],
+["کنترل سرعت","یک بار متن را آرام و بار دیگر با سرعت طبیعی می‌خوانم. در هر دو حالت وضوح کلمات را حفظ می‌کنم."],
+["پایان جمله","جمله‌ها را کامل به پایان می‌رسانم. پایان کلمات را واضح ادا می‌کنم و صدایم را ناگهان قطع نمی‌کنم."],
+["گوش دادن","گفت‌وگوی خوب فقط حرف زدن نیست. با دقت گوش می‌دهم، فکر می‌کنم و سپس پاسخ مناسبی می‌دهم."],
+["پاسخ کوتاه","وقتی از من سؤال می‌شود، ابتدا پاسخ اصلی را می‌گویم و بعد در صورت نیاز توضیح بیشتری می‌دهم."],
+["توضیح دادن","برای توضیح یک موضوع، از کلمات ساده استفاده می‌کنم و مطلب را مرحله‌به‌مرحله بیان می‌کنم."],
+["داستان‌گویی","امروز یک خاطره کوتاه تعریف می‌کنم. داستان من شروع، اتفاق اصلی و پایان مشخص دارد."],
+["توصیف مکان","مکانی را که می‌شناسم توصیف می‌کنم. از ویژگی‌ها و جزئیات آن با جمله‌های روشن می‌گویم."],
+["توصیف اتفاق","یک اتفاق روزانه را تعریف می‌کنم. توضیح می‌دهم چه شد و چه نتیجه‌ای گرفتم."],
+["شروع سخنرانی","سلام و وقت بخیر. امروز می‌خواهم درباره موضوعی صحبت کنم که دانستن آن برای همه ما مفید است."],
+["پایان سخنرانی","از توجه شما سپاسگزارم. امیدوارم مطالبی که بیان کردم مفید بوده باشد."],
+["ارتباط با مخاطب","هنگام صحبت به مخاطب توجه می‌کنم. با احترام و آرامش ارتباط برقرار می‌کنم."],
+["زبان بدن","صاف می‌ایستم، آرام حرکت می‌کنم و از حرکات اضافی پرهیز می‌کنم. حالت بدنم با صحبت من هماهنگ است."],
+["حالت چهره","حالت چهره باید با موضوع صحبت هماهنگ باشد. هنگام گفت‌وگو چهره‌ای طبیعی و آرام دارم."],
+["واژه‌های دقیق","برای بیان منظورم، واژه‌های دقیق انتخاب می‌کنم. از تکرار بی‌دلیل یک کلمه پرهیز می‌کنم."],
+["گسترش واژگان","هر روز واژه‌های تازه یاد می‌گیرم و تلاش می‌کنم آن‌ها را در جمله‌های درست به کار ببرم."],
+["حذف تکیه‌کلام","هنگام صحبت به تکیه‌کلام‌ها توجه می‌کنم. به جای پر کردن سکوت، مکث کوتاهی انجام می‌دهم."],
+["بیان نظر","نظر خود را با احترام بیان می‌کنم. برای دیدگاه خود دلیل می‌آورم و به نظر دیگران نیز توجه دارم."],
+["مخالفت محترمانه","ممکن است با نظری موافق نباشم. با آرامش می‌گویم: دیدگاه شما را درک می‌کنم، اما نظر من متفاوت است."],
+["پرسیدن سؤال","سؤال روشن و کوتاه می‌پرسم تا پاسخ دقیق‌تری دریافت کنم. هنگام پاسخ نیز با دقت گوش می‌دهم."],
+["پاسخ به انتقاد","انتقاد را با آرامش می‌شنوم. نکته مفید آن را بررسی می‌کنم و بدون عجله پاسخ می‌دهم."],
+["گفت‌وگوی روزانه","در گفت‌وگوی روزانه با احترام سلام می‌کنم، موضوع را روشن می‌گویم و با ادب خداحافظی می‌کنم."],
+["صحبت تلفنی","در تماس تلفنی ابتدا خودم را معرفی می‌کنم، دلیل تماس را می‌گویم و در پایان تشکر می‌کنم."],
+["بیان درخواست","درخواستم را مؤدبانه و دقیق بیان می‌کنم. توضیح می‌دهم چه چیزی می‌خواهم و چرا به آن نیاز دارم."],
+["متقاعدسازی","برای متقاعد کردن دیگران، دلیل روشن می‌آورم، مثال می‌زنم و به پرسش‌های مخاطب پاسخ می‌دهم."],
+["بیان احساس","احساس خود را با جمله‌های محترمانه بیان می‌کنم و به جای سرزنش، درباره موضوع صحبت می‌کنم."],
+["خلاصه‌گویی","یک موضوع طولانی را در چند جمله خلاصه می‌کنم و فقط نکته‌های اصلی را نگه می‌دارم."],
+["بداهه‌گویی","بدون آماده کردن متن، یک دقیقه درباره موضوع مورد علاقه‌ام صحبت می‌کنم و موضوع را گم نمی‌کنم."],
+["معرفی کار","کار خود را توضیح می‌دهم. ابتدا وظیفه‌ام را می‌گویم و سپس مراحل انجام آن را شرح می‌دهم."],
+["معرفی محصول","یک محصول را معرفی می‌کنم. ویژگی‌ها، کاربرد و مزایای آن را ساده و دقیق توضیح می‌دهم."],
+["پاسخ به مشتری","به مشتری خوش‌آمد می‌گویم، نیاز او را می‌پرسم و با حوصله اطلاعات لازم را در اختیارش می‌گذارم."],
+["مذاکره","در مذاکره ابتدا خواسته‌ها را مشخص می‌کنم، به طرف مقابل گوش می‌دهم و دنبال راه‌حل مناسب می‌گردم."],
+["مدیریت گفت‌وگو","موضوع گفت‌وگو را حفظ می‌کنم. اگر بحث از موضوع دور شد، با احترام آن را به مسیر اصلی برمی‌گردانم."],
+["روایت خبر","یک خبر ساده را با ترتیب درست بیان می‌کنم: چه اتفاقی افتاده، کجا رخ داده و نتیجه آن چیست."],
+["خواندن رسمی","این متن را رسمی و شمرده می‌خوانم. لحن من جدی، روشن و متناسب با موضوع است."],
+["خواندن دوستانه","این متن را با لحنی صمیمی و طبیعی می‌خوانم، اما وضوح و نظم گفتار را حفظ می‌کنم."],
+["تغییر لحن","یک جمله را با لحن خبری، پرسشی و تعجبی می‌خوانم تا تفاوت آهنگ صدا را تمرین کنم."],
+["مدیریت هیجان","حتی وقتی هیجان‌زده هستم، آرام صحبت می‌کنم و اجازه می‌دهم کلماتم واضح شنیده شوند."],
+["آرامش هنگام صحبت","پیش از پاسخ دادن کمی مکث می‌کنم. سپس با صدایی آرام و جمله‌هایی منظم منظورم را می‌گویم."],
+["توضیح مرحله‌ای","برای آموزش یک کار، ابتدا مرحله اول را توضیح می‌دهم و بعد به ترتیب سراغ مراحل بعدی می‌روم."],
+["مثال زدن","برای روشن شدن منظورم، یک مثال ساده و مرتبط می‌آورم و ارتباط آن را با موضوع توضیح می‌دهم."],
+["مقایسه کردن","دو موضوع را با دقت مقایسه می‌کنم. شباهت‌ها و تفاوت‌های مهم را بدون پراکنده‌گویی بیان می‌کنم."],
+["صحبت یک دقیقه‌ای","در یک دقیقه درباره اهمیت یادگیری صحبت می‌کنم. مقدمه، دو نکته اصلی و نتیجه‌گیری دارم."],
+["صحبت دو دقیقه‌ای","دو دقیقه درباره یک تجربه مفید صحبت می‌کنم. مثال می‌آورم و در پایان نتیجه تجربه را می‌گویم."],
+["سخنرانی انگیزشی","پیشرفت با قدم‌های کوچک آغاز می‌شود. اگر هر روز تمرین کنیم، مهارت‌های ما به مرور بهتر می‌شوند."],
+["بیان تجربه","از تجربه‌ای که به من چیزی آموخته است صحبت می‌کنم و توضیح می‌دهم چه درسی از آن گرفته‌ام."],
+["جمع‌بندی بحث","در پایان یک گفت‌وگو، نکات اصلی را مرور می‌کنم و نتیجه را در چند جمله بیان می‌کنم."],
+["اجرای بدون متن","بدون نگاه کردن به متن، درباره یک موضوع آشنا صحبت می‌کنم و تلاش می‌کنم پیوستگی کلام را حفظ کنم."],
+["تمرین ضبط اول","یک متن کوتاه را ضبط می‌کنم. هنگام شنیدن، به وضوح کلمات و سرعت صحبت خود توجه می‌کنم."],
+["بررسی ضبط","صدای ضبط‌شده را گوش می‌دهم و یک نکته مثبت و یک مورد برای بهتر شدن یادداشت می‌کنم."],
+["اصلاح تلفظ","کلماتی را که دشوار تلفظ می‌کنم جداگانه تمرین می‌کنم و سپس آن‌ها را در جمله می‌خوانم."],
+["اصلاح سرعت","متن را دوباره می‌خوانم و سرعت را طوری تنظیم می‌کنم که همه کلمات به آسانی فهمیده شوند."],
+["اجرای با مکث","متن را با مکث در جای مناسب اجرا می‌کنم و اجازه می‌دهم نکات مهم بهتر شنیده شوند."],
+["اجرای با لحن","یک متن را با لحن متناسب با مفهوم آن می‌خوانم و از یکنواختی صدا جلوگیری می‌کنم."],
+["معرفی کامل","خودم را در یک دقیقه معرفی می‌کنم و درباره مهارت‌ها، علاقه‌ها و هدف‌های خود توضیح می‌دهم."],
+["سخنرانی سه دقیقه‌ای","سه دقیقه درباره اهمیت ارتباط مؤثر صحبت می‌کنم و از مقدمه، مثال و نتیجه‌گیری استفاده می‌کنم."],
+["گفت‌وگوی حرفه‌ای","در یک گفت‌وگوی کاری، مؤدبانه صحبت می‌کنم، دقیق گوش می‌دهم و پاسخ روشن می‌دهم."],
+["تمرین نهایی","امروز همه مهارت‌ها را کنار هم به کار می‌برم: تنفس آرام، تلفظ واضح، مکث مناسب و اعتمادبه‌نفس."]
 ];
-const extra=[
-"امروز درباره اهمیت تلاش و پشتکار صحبت می‌کنم. موفقیت با تمرین، صبر و استمرار به دست می‌آید.",
-"من می‌توانم افکارم را منظم بیان کنم. ابتدا موضوع را مشخص می‌کنم و سپس نکات مهم را توضیح می‌دهم.",
-"در گفتگو به حرف دیگران گوش می‌دهم و سپس با احترام و آرامش پاسخ می‌دهم.",
-"برای یک سخنرانی خوب، موضوع را می‌شناسم، تمرین می‌کنم و با اعتمادبه‌نفس صحبت می‌کنم."
-];
-const lessons=Array.from({length:72},(_,i)=>texts[i]||[
-"تمرین شماره "+(i+1),
-extra[(i-texts.length)%extra.length]
-]);
+
 const $=id=>document.getElementById(id);
-let stream=null,recorder=null,chunks=[],blob=null,started=0,tick=null,db=null;
-let current=0, audioUrl=null;
+let current=0,stream=null,recorder=null,chunks=[],blob=null,audioUrl=null,tick=null,started=0,db=null;
 let done=JSON.parse(localStorage.getItem("sayehDone")||"[]");
-let saved=JSON.parse(localStorage.getItem("sayehSaved")||"[]");
 
 lessons.forEach((l,i)=>{
 let o=document.createElement("option");
 o.value=i;o.textContent="جلسه "+(i+1)+" - "+l[0];
 $("lesson").appendChild(o);
 });
+
 function loadLesson(){
 current=+$("lesson").value;
 $("lessonTitle").textContent="جلسه "+(current+1)+" : "+lessons[current][0];
 $("practiceText").value=lessons[current][1];
-blob=null;
-$("audio").style.display="none";
-$("playBtn").disabled=true;
-$("saveBtn").disabled=true;
-$("againBtn").disabled=true;
-$("status").textContent="متن را بخوان و برای ضبط آماده شو.";
-$("timer").textContent="۰۰:۰۰";
-if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}
+resetRecording();
 }
 $("lesson").addEventListener("change",loadLesson);
 function resetText(){$("practiceText").value=lessons[current][1]}
 function updateProgress(){
-$("count").textContent=done.length+" از ۷۲ تمرین انجام شده";
+$("count").textContent=done.length+" از ۷۲ جلسه انجام شده";
 $("bar").style.width=(done.length/72*100)+"%";
 }
 function completeLesson(){
@@ -151,13 +187,9 @@ $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60)
 },500);
 }
 async function recordToggle(){
-if(recorder&&recorder.state==="recording"){
-recorder.stop();return;
-}
+if(recorder&&recorder.state==="recording"){recorder.stop();return}
 try{
-if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-throw new Error("میکروفون در این محیط پشتیبانی نمی‌شود. برنامه را از نسخه HTTPS باز کن.");
-}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("میکروفون در این محیط پشتیبانی نمی‌شود.");
 stream=await navigator.mediaDevices.getUserMedia({audio:true});
 chunks=[];
 let options={};
@@ -166,7 +198,6 @@ recorder=new MediaRecorder(stream,options);
 recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
 recorder.onstop=()=>{
 blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
-if(audioUrl)URL.revokeObjectURL(audioUrl);
 audioUrl=URL.createObjectURL(blob);
 $("audio").src=audioUrl;
 $("audio").style.display="block";
@@ -184,31 +215,25 @@ $("status").textContent="در حال ضبط... با صدای طبیعی بخوا
 $("playBtn").disabled=true;
 $("saveBtn").disabled=true;
 timerStart();
-}catch(e){
-$("status").textContent="خطا: "+e.message+" | اجازه میکروفون را در تنظیمات گوشی بررسی کن.";
+}catch(e){$("status").textContent="خطا: "+e.message+" | اجازه میکروفون را بررسی کن."}
 }
-}
-function playAudio(){
-if(audioUrl)$("audio").play();
-}
+function playAudio(){if(audioUrl)$("audio").play()}
 function resetRecording(){
 blob=null;
-if(audioUrl)URL.revokeObjectURL(audioUrl);
-audioUrl=null;
+if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}
 $("audio").removeAttribute("src");
 $("audio").style.display="none";
 $("playBtn").disabled=true;
 $("saveBtn").disabled=true;
 $("againBtn").disabled=true;
 $("timer").textContent="۰۰:۰۰";
-$("status").textContent="آماده ضبط مجدد هستی.";
+$("recordBtn").textContent="🎙️ شروع ضبط";
+$("status").textContent="آماده ضبط هستی.";
 }
 function openDB(){
 return new Promise((resolve,reject)=>{
 let request=indexedDB.open("SayehVoiceDB",1);
-request.onupgradeneeded=()=>{
-request.result.createObjectStore("recordings",{keyPath:"id",autoIncrement:true});
-};
+request.onupgradeneeded=()=>request.result.createObjectStore("recordings",{keyPath:"id",autoIncrement:true});
 request.onsuccess=()=>resolve(request.result);
 request.onerror=()=>reject(request.error);
 });
@@ -218,16 +243,8 @@ if(!blob)return;
 try{
 db=db||await openDB();
 let tx=db.transaction("recordings","readwrite");
-tx.objectStore("recordings").add({
-lesson:current+1,
-title:lessons[current][0],
-date:new Date().toLocaleString("fa-IR"),
-audio:blob
-});
-tx.oncomplete=()=>{
-$("status").textContent="صدای جلسه ذخیره شد.";
-loadSaved();
-};
+tx.objectStore("recordings").add({lesson:current+1,title:lessons[current][0],date:new Date().toLocaleString("fa-IR"),audio:blob});
+tx.oncomplete=()=>{$("status").textContent="صدای جلسه ذخیره شد.";loadSaved()};
 }catch(e){$("status").textContent="ذخیره صدا انجام نشد: "+e.message}
 }
 async function loadSaved(){
