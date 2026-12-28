@@ -2,280 +2,239 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172554">
 <title>استاد فن بیان سایه</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial,sans-serif}
-header{background:#172554;color:white;padding:22px 15px;text-align:center}
-header h2{margin:0 0 8px}
-header p{margin:0;font-size:13px}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:white;border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
-h3{margin-top:0}
-button,select{font-family:inherit;font-size:14px;border:0;border-radius:11px;padding:13px;margin:4px 0;cursor:pointer}
-button{background:#1d4ed8;color:white}
-button:disabled{opacity:.45}
-.secondary{background:#e2e8f0;color:#172554}
-.record{background:#dc2626;width:100%;font-size:17px}
-.play{background:#15803d}
-textarea{width:100%;min-height:340px;border:1px solid #cbd5e1;border-radius:12px;padding:13px;font:16px/2 Tahoma;resize:vertical}
-select{background:#e2e8f0;width:100%}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-.row button{flex:1}
-#status{text-align:center;padding:12px;color:#475569;font-size:14px}
-#timer{text-align:center;font-size:28px;font-weight:bold;margin:10px}
-.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-#bar{height:100%;width:0;background:#16a34a}
-.small{font-size:12px;color:#64748b;line-height:2}
+body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial;line-height:2}
+header{background:#172554;color:white;padding:16px;text-align:center}
+header h2{margin:0}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#fff}
+button{border:0;border-radius:10px;padding:11px 15px;background:#1d4ed8;color:white;font-size:14px;font-family:inherit;cursor:pointer}
+button:active{opacity:.7}
+.back{background:#475569}
+.secondary{background:#64748b}
+.green{background:#15803d}
+.red{background:#b91c1c}
+main{padding:14px;max-width:750px;margin:auto}
+.card{background:white;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0000000c}
+h3{color:#1d4ed8}
+.lesson{display:block;width:100%;text-align:right;background:#fff;color:#172554;border:1px solid #dbeafe;margin:7px 0}
+input{padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-family:inherit;width:100%}
+.progress{background:#e2e8f0;border-radius:20px;height:12px;overflow:hidden}
+.bar{background:#16a34a;height:100%;width:0}
+.hidden{display:none}
+.small{font-size:12px;color:#64748b}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
 <body>
 <header>
-<h2>استاد فن بیان سایه</h2>
-<p>کلاس خصوصی صدا، فن بیان و گویندگی</p>
-<p>هدف: پیشرفت تا نوروز ۱۴۰۶</p>
+<h2>🎙️ استاد فن بیان سایه</h2>
+<div>آموزش حرفه‌ای فن بیان و گویندگی</div>
 </header>
-<main>
-<div class="card">
-<h3>برنامه تمرین من</h3>
-<div id="count"></div>
-<div class="progress"><div id="bar"></div></div>
-</div>
-<div class="card">
-<h3>انتخاب جلسه</h3>
-<select id="lesson"></select>
-</div>
-<div class="card">
-<h3 id="lessonTitle">تمرین امروز</h3>
-<p class="small">متن را با صدای رسا، آرام و شمرده بخوان. سپس صدایت را ضبط کن.</p>
-<textarea id="practiceText"></textarea>
-<div class="row">
-<button class="secondary" onclick="resetText()">بازگرداندن متن اصلی</button>
-<button onclick="completeLesson()">ثبت انجام تمرین ✓</button>
-</div>
-</div>
-<div class="card">
-<h3>ضبط صدای تمرین</h3>
-<div id="status">برای شروع، اجازه استفاده از میکروفون را بده.</div>
-<div id="timer">۰۰:۰۰</div>
-<button class="record" id="recordBtn" onclick="recordToggle()">🎙️ شروع ضبط</button>
-<div class="row">
-<button class="play" id="playBtn" onclick="playAudio()" disabled>▶ پخش صدا</button>
-<button class="secondary" id="saveBtn" onclick="saveAudio()" disabled>💾 ذخیره صدا</button>
-<button class="secondary" id="againBtn" onclick="resetRecording()" disabled>🔄 ضبط مجدد</button>
-</div>
-<audio id="audio" controls style="width:100%;margin-top:12px;display:none"></audio>
-<p class="small">صدای ضبط‌شده را می‌توانی گوش کنی و برای هر جلسه جداگانه ذخیره کنی.</p>
-</div>
-<div class="card">
-<h3>تمرین‌های قبلی</h3>
-<div id="savedList" class="small">هنوز صدایی ذخیره نشده است.</div>
-</div>
-<div class="card">
-<button class="secondary" style="width:100%" onclick="history.back()">↩ بازگشت</button>
-</div>
-</main>
+<nav>
+<button class="back" onclick="goBack()">⬅ بازگشت</button>
+<button onclick="home()">🏠 صفحه اصلی</button>
+</nav>
+<main id="app"></main>
+<footer>استاد فن بیان سایه | آموزش تا نوروز</footer>
+
 <script>
-const texts=[
-["آشنایی با فن بیان","سلام. من تصمیم گرفته‌ام فن بیان خود را تقویت کنم. هر روز تمرین می‌کنم تا واضح‌تر، شمرده‌تر و با اعتمادبه‌نفس بیشتری صحبت کنم."],
-["تنفس صحیح","برای صحبت کردن درست، ابتدا آرام نفس می‌کشم. هنگام حرف زدن عجله نمی‌کنم و اجازه می‌دهم صدایم طبیعی و روان شنیده شود."],
-["تلفظ واضح","من کلمات را کامل و دقیق ادا می‌کنم. آرام صحبت می‌کنم و به تلفظ صحیح حروف و کلمات توجه دارم."],
-["شمرده صحبت کردن","برای اینکه مخاطب حرف‌های من را بهتر بفهمد، شمرده صحبت می‌کنم. بین جمله‌ها مکث کوتاهی دارم."],
-["قدرت صدا","صدای من باید رسا، واضح و طبیعی باشد. بدون فریاد زدن، کلمات را محکم و با انرژی بیان می‌کنم."],
-["اعتمادبه‌نفس","من می‌توانم با آرامش در جمع صحبت کنم. به موضوعی که بیان می‌کنم تسلط دارم و با اطمینان حرف می‌زنم."],
-["مکث و تأکید","در صحبت کردن از مکث‌های مناسب استفاده می‌کنم. روی کلمات مهم تأکید می‌کنم تا منظورم بهتر منتقل شود."],
-["داستان‌گویی","امروز می‌خواهم یک خاطره کوتاه را تعریف کنم. داستان را با شروع مناسب، توضیح روشن و پایان جذاب بیان می‌کنم."],
-["معرفی خود","سلام، من می‌خواهم خودم را معرفی کنم. به یادگیری علاقه دارم و برای بهتر شدن مهارت‌های ارتباطی خودم تلاش می‌کنم."],
-["صحبت در جمع","وقتی در جمع صحبت می‌کنم، آرامش خود را حفظ می‌کنم. به مخاطبان توجه می‌کنم و پیامم را واضح بیان می‌کنم."]
+const modules=[
+["تنفس و کنترل نفس","تنفس شکمی، بازدم آرام، مدیریت هوا، جمله‌گویی با نفس، مکث تنفسی، ارزیابی تنفس"],
+["گرم‌کردن و پرورش صدا","آماده‌سازی صدا، لرزش لب، صدای م و ن، کشش واکه‌ها، تمرین طنین، مراقبت از صدا"],
+["تلفظ و بیان کلمات","تلفظ حروف، وضوح کلمات، تمرین زبان، کلمات دشوار، جمله‌خوانی، رفع اشتباهات"],
+["روانی و سرعت گفتار","شمرده‌گویی، کنترل سرعت، اتصال کلمات، حذف تکیه‌کلام، روان‌خوانی، ارزیابی گفتار"],
+["لحن و احساس","لحن دوستانه، لحن رسمی، لحن خبری، انتقال احساس، تغییر آهنگ صدا، تمرین لحن"],
+["مکث و تأکید","مکث کوتاه، مکث بلند، تأکید واژه‌ها، نشانه‌گذاری، جمله‌بندی، اجرای متن"],
+["اعتمادبه‌نفس","آمادگی ذهنی، شروع صحبت، مدیریت اضطراب، ارتباط چشمی، زبان بدن، تمرین اجرا"],
+["سخنرانی و صحبت جمعی","شروع سخنرانی، معرفی موضوع، ترتیب مطالب، مثال‌زدن، جمع‌بندی، سخنرانی کامل"],
+["گویندگی خبری","خواندن خبر، لحن خبری، تلفظ نام‌ها، انتقال اطلاعات، اجرای خبر، آزمون گویندگی"],
+["گویندگی تبلیغاتی","شناخت مخاطب، معرفی محصول، جلب توجه، بیان مزایا، دعوت به خرید، اجرای تبلیغ"],
+["ارتباط و مذاکره","گوش‌دادن مؤثر، گفت‌وگوی محترمانه، پاسخ مناسب، پرسیدن سؤال، مذاکره، تمرین مشتری"],
+["اجرای حرفه‌ای","آمادگی اجرا، اجرای زنده، کنترل اشتباه، ضبط نهایی، ارزیابی اجرا، آزمون پایانی"]
 ];
-const drills=[
-"سه سیر سرشیر، سه شیشه شیر.",
-"کشتم شپش شپش‌کش شش‌پا را.",
-"لیرا روی ریل، ریل روی لیرا.",
-"دایی چاقه، چایی داغه.",
-"شش سیخ جگر، سیخی شش هزار.",
-"قوری گل‌قرمزی، قوری گل‌قرمزی.",
-"سرباز سرِ بازی، سرِ سربازی را شکست.",
-"سپر جلو ماشین عقبی خورد به سپر عقب ماشین جلویی.",
-"بابا، بوی باران و بهار بده؛ پدر، پنجره را پیش بکش.",
-"مامان من، مربای آلبالو و نان مغزدار می‌پزد.",
-"تا تو تار می‌زنی، ما تماشا می‌کنیم."
+
+const tips=[
+"آرام و بدون فشار تمرین کن. کیفیت صدا مهم‌تر از بلندبودن آن است.",
+"در حالت راحت بنشین یا بایست و شانه‌ها را آزاد نگه دار.",
+"هر جمله را ابتدا آهسته بخوان و سپس با سرعت طبیعی تکرار کن.",
+"صدای خود را ضبط کن و به وضوح کلمات توجه کن.",
+"روی کلمات مهم تأکید کن و همه جمله را با یک آهنگ نخوان.",
+"مکث مناسب به شنونده فرصت درک مطلب می‌دهد.",
+"اشتباه‌کردن بخشی از یادگیری است؛ با آرامش ادامه بده.",
+"صحبت خود را با مقدمه، توضیح و نتیجه‌گیری مرتب کن.",
+"خبر را واضح، بی‌طرفانه و بدون عجله بخوان.",
+"در تبلیغ، صمیمی و قابل‌اعتماد صحبت کن.",
+"قبل از پاسخ‌دادن، خوب به صحبت مخاطب گوش بده.",
+"اجرای خود را ضبط و نقاط قابل بهبود را یادداشت کن."
 ];
-const passages=[
-"صبح که پنجره را باز می‌کنم، هوای تازه آرام وارد اتاق می‌شود. نفس عمیقی می‌کشم و روزم را با لبخند آغاز می‌کنم.",
-"پیرمرد ماهیگیر، تور کهنه‌اش را بر دوش انداخت و به سوی دریا رفت. زیر لب گفت: امروز روز خوبی است.",
-"به گزارش خبرنگار ما، از بامداد امروز باران آرامی در شهرهای شمالی آغاز شده است.",
-"دوستان عزیز، موفقیت یک‌شبه به دست نمی‌آید؛ حاصل قدم‌های کوچک و پیوسته است.",
-"کودک با هیجان فریاد زد: مامان، ببین! رنگین‌کمان درست بالای خانه‌ی ماست!",
-"غروب دریا تماشایی است. خورشید آهسته پایین می‌رود و آب رنگ طلا می‌گیرد.",
-"کتاب خوب مانند دوستی داناست؛ بی‌صدا حرف می‌زند، اما فکر ما را بیدار می‌کند.",
-"نانوای محله پیش از سپیده بیدار می‌شود و بوی نان تازه، کوچه را از خواب بلند می‌کند.",
-"خانم‌ها و آقایان، هر تغییر بزرگی از یک پرسش ساده آغاز شده است: چرا بهتر نباشد؟",
-"در باغ پدربزرگ، انارهای سرخ از شاخه‌ها آویزان بود و گنجشک‌ها یک‌صدا می‌خواندند.",
-"ترس از سخن گفتن طبیعی است. شجاعت یعنی با همان تپش قلب، جمله‌ی اول را بگویی.",
-"شب کویر پر از ستاره است. سکوتش چنان ژرف است که صدای فکر خودت را می‌شنوی.",
-"وقت مانند رودی روان است؛ نه برمی‌گردد و نه منتظر می‌ماند. امروز را دریاب.",
-"مسافر خسته به کاروانسرا رسید، کوله‌بارش را زمین گذاشت و گفت: سرانجام رسیدم.",
-"مادربزرگ عینکش را جابه‌جا کرد و گفت: بیا جانم، بنشین تا قصه‌ای برایت بگویم.",
-"آیا تا به حال به صدای خودت با دقت گوش داده‌ای؟ صدای تو داستانی برای گفتن دارد.",
-"شنوندگان گرامی، سلام. با برنامه‌ای تازه درباره‌ی امید و زندگی همراه شما هستیم.",
-"رنگ تازه، خانه را از نو زنده می‌کند. امروز رنگ دلخواهت را انتخاب کن!",
-"کوه با همه‌ی بلندی‌اش، زیر گام‌های آرام و پیوسته فتح می‌شود.",
-"نگهبان پیر با صدای بم گفت: ایست! این وقت شب از کجا می‌آیی؟",
-"باران که بند آمد، بوی خاک نم‌خورده در کوچه پیچید و همسایه‌ها پنجره‌ها را گشودند.",
-"گفتم: کجا می‌روی؟ لبخند زد و گفت: دنبال رؤیایی که هنوز فراموشش نکرده‌ام.",
-"سخن‌ور خوب پیش از حرف زدن فکر می‌کند، هنگام گفتن مکث می‌کند و پس از آن گوش می‌دهد.",
-"بهار از راه رسید. شکوفه‌ها شاخه‌ها را سفید کردند و نوروز در خانه‌ها را زد."
+
+const practices=[
+"سلام و عرض ادب خدمت شما همراهان عزیز. امروز با موضوع جدیدی در خدمت شما هستیم.",
+"من با تمرین روزانه می‌توانم مهارت صحبت‌کردن خود را بهتر کنم.",
+"خوب صحبت‌کردن یعنی انتقال روشن، درست و مؤثر پیام.",
+"فروش خوب نتیجه ارتباط خوب و اعتماد مشتری است."
 ];
-const tasks=[
-"آهسته و با دهان باز بخوان.",
-"سر هر ویرگول و نقطه مکث کن.",
-"در هر جمله روی یک کلمه تأکید کن.",
-"یک بار شاد و یک بار جدی بخوان.",
-"مثل گوینده‌ی کتاب صوتی بخوان.",
-"ایستاده و با صدای رسا، بدون فریاد بخوان."
-];
-const lessons=Array.from({length:72},(_,i)=>{
-const title=texts[i]?texts[i][0]:["تلفظ واضح","مکث و تأکید","لحن و احساس","قصه‌گویی","گویندگی","سخنرانی"][i%6];
-const intro=texts[i]?texts[i][1]+"\n\n":"";
-return [title,
-"جمله‌ی گرم کردن (۳ بار، از آهسته به تند):\n"+drills[i%drills.length]+
-"\n\nمتن تمرین:\n"+intro+passages[i%passages.length]+
-"\n\nتمرین استاد: "+tasks[(i+Math.floor(i/6))%tasks.length]];
-});
-const $=id=>document.getElementById(id);
-let stream=null,recorder=null,chunks=[],blob=null,tick=null,db=null,current=0,audioUrl=null;
-let done=JSON.parse(localStorage.getItem("sayehDone")||"[]");
-lessons.forEach((l,i)=>{
-let o=document.createElement("option");
-o.value=i;o.textContent="جلسه "+(i+1)+" - "+l[0];
-$("lesson").appendChild(o);
-});
-function setButtons(on){["playBtn","saveBtn","againBtn"].forEach(id=>$(id).disabled=!on)}
-function resetRecording(){
-blob=null;
-if(audioUrl)URL.revokeObjectURL(audioUrl);
-audioUrl=null;
-$("audio").removeAttribute("src");
-$("audio").style.display="none";
-setButtons(false);
-$("timer").textContent="۰۰:۰۰";
-$("status").textContent="آماده ضبط هستی.";
+
+let history=[];
+let current=0;
+let completed=JSON.parse(localStorage.getItem("sayeh_done")||"[]");
+let recordings=null;
+let recorder=null;
+let chunks=[];
+
+function save(){
+localStorage.setItem("sayeh_done",JSON.stringify(completed));
 }
-function loadLesson(){
-if(recorder&&recorder.state==="recording")return;
-current=+$("lesson").value;
-$("lessonTitle").textContent="جلسه "+(current+1)+" : "+lessons[current][0];
-resetText();
-resetRecording();
+function page(html){
+history.push(current);
+current=html;
+document.getElementById("app").innerHTML=html;
+window.scrollTo(0,0);
 }
-$("lesson").addEventListener("change",loadLesson);
-function resetText(){$("practiceText").value=lessons[current][1]}
-function updateProgress(){
-$("count").textContent=done.length.toLocaleString("fa-IR")+" از ۷۲ تمرین انجام شده";
-$("bar").style.width=(done.length/72*100)+"%";
+function goBack(){
+if(history.length){
+current=history.pop();
+document.getElementById("app").innerHTML=current;
+}else home();
 }
-function completeLesson(){
-if(!done.includes(current))done.push(current);
-localStorage.setItem("sayehDone",JSON.stringify(done));
-updateProgress();
-$("status").textContent="تمرین با موفقیت ثبت شد.";
+function home(){
+history=[];
+current=0;
+document.getElementById("app").innerHTML=`
+<div class="card">
+<h2>سلام! به دوره آموزشی خوش آمدی 🎙️</h2>
+<p>از پایه تا اجرای حرفه‌ای همراهت هستیم.</p>
+<h3>پیشرفت دوره</h3>
+<div class="progress"><div class="bar" style="width:${completed.length/72*100}%"></div></div>
+<p>${completed.length} درس از ۷۲ درس تکمیل شده است.</p>
+<button onclick="showModules()">📚 شروع آموزش</button>
+<button class="secondary" onclick="practice()">✍️ متن‌های تمرینی</button>
+<button class="secondary" onclick="recorderPage()">🎤 ضبط صدا</button>
+<button class="secondary" onclick="words()">🔤 واژه‌های تمرینی</button>
+<button class="secondary" onclick="daily()">📅 برنامه روزانه</button>
+<button class="secondary" onclick="notes()">📝 نکات مهم</button>
+</div>
+<div class="card">
+<h3>هدف امروز</h3>
+<p>حداقل ۳۰ دقیقه تمرین، خواندن یک متن و ضبط صدای خودت.</p>
+</div>`;
 }
-function timerStart(){
-const started=Date.now();
-tick=setInterval(()=>{
-let s=Math.floor((Date.now()-started)/1000);
-$("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-},500);
+function showModules(){
+page(`<div class="card"><h2>دوره آموزشی ۷۲ جلسه‌ای</h2><p>برای مشاهده درس‌ها، یک بخش را انتخاب کن.</p>
+${modules.map((m,i)=>`<button class="lesson" onclick="showLessons(${i})">${i+1}. ${m[0]} <span class="small">(${m[1].length} درس)</span></button>`).join("")}
+</div>`);
 }
-async function recordToggle(){
-if(recorder&&recorder.state==="recording"){recorder.stop();return}
+function showLessons(i){
+page(`<div class="card"><h2>${modules[i][0]}</h2>
+${modules[i][1].split("،").map((l,j)=>`<button class="lesson" onclick="lesson(${i},${j})">درس ${i*6+j+1}: ${l} ${completed.includes(i*6+j+1)?"✅":""}</button>`).join("")}
+</div>`);
+}
+function lesson(i,j){
+let n=i*6+j+1;
+let topic=modules[i][1].split("،")[j];
+page(`<div class="card">
+<h2>درس ${n}: ${topic}</h2>
+<h3>هدف درس</h3>
+<p>در این درس با تمرین اصولی ${topic} مهارت گفتاری خود را تقویت می‌کنی.</p>
+<h3>توضیحات آموزشی</h3>
+<p>${tips[i]}</p>
+<h3>روش تمرین</h3>
+<ol>
+<li>متن را یک بار آرام بخوان.</li>
+<li>بار دوم با تلفظ واضح و طبیعی بخوان.</li>
+<li>بار سوم صدایت را ضبط کن.</li>
+<li>به مکث، سرعت و وضوح کلمات توجه کن.</li>
+</ol>
+<h3>متن تمرینی</h3>
+<p>${practices[(i+j)%practices.length]}</p>
+<h3>نکته استاد</h3>
+<p>تمرین کوتاه و منظم بهتر از تمرین طولانی و پراکنده است. به گلویت فشار نیاور.</p>
+<button class="green" onclick="markDone(${n})">✓ ثبت تکمیل درس</button>
+<button class="secondary" onclick="recorderPage()">🎤 ضبط تمرین</button>
+</div>`);
+}
+function markDone(n){
+if(!completed.includes(n)){completed.push(n);save();}
+alert("درس با موفقیت ثبت شد.");
+goBack();
+}
+function practice(){
+page(`<div class="card"><h2>متن‌های تمرینی گویندگی</h2>
+${practices.map((p,i)=>`<div class="card"><h3>متن شماره ${i+1}</h3><p>${p}</p><button onclick="speak(${i})">🔊 شنیدن متن</button></div>`).join("")}
+</div>`);
+}
+function speak(i){
+speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance(practices[i]));
+}
+function words(){
+let w=["اعتمادبه‌نفس","ارتباط","توانایی","موفقیت","مسئولیت","تأثیرگذاری","کیفیت","مخاطب","مهارت","ارتباط مؤثر","شفافیت","پشتکار","فرصت","پیشرفت","ارائه","گفت‌وگو","احترام","انتخاب","اطمینان","همراهی"];
+page(`<div class="card"><h2>واژه‌های تمرینی</h2><p>هر کلمه را پنج بار واضح و شمرده بخوان.</p>${w.map(x=>`<div class="card"><h3>${x}</h3><button onclick="speakWord('${x}')">🔊 شنیدن</button></div>`).join("")}</div>`);
+}
+function speakWord(w){
+speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance(w));
+}
+function daily(){
+page(`<div class="card"><h2>برنامه تمرین روزانه</h2>
+<ul>
+<li>۵ دقیقه تنفس و کنترل هوا</li>
+<li>۵ دقیقه گرم‌کردن صدا</li>
+<li>۱۰ دقیقه تلفظ و فن بیان</li>
+<li>۱۰ دقیقه گویندگی و ضبط صدا</li>
+</ul>
+<p>پس از تمرین، درس مربوط را تکمیل کن.</p></div>`);
+}
+function notes(){
+page(`<div class="card"><h2>نکات طلایی فن بیان</h2>
+<ul>
+<li>آرام و واضح صحبت کن.</li>
+<li>از فریادزدن برای قوی‌کردن صدا پرهیز کن.</li>
+<li>در جای مناسب مکث کن.</li>
+<li>به شنونده توجه داشته باش.</li>
+<li>کلمات را کامل تلفظ کن.</li>
+<li>با صدای طبیعی و راحت صحبت کن.</li>
+<li>آب کافی بنوش و هنگام خستگی به صدا استراحت بده.</li>
+<li>تمرین را پیوسته انجام بده.</li>
+</ul></div>`);
+}
+function recorderPage(){
+page(`<div class="card"><h2>🎤 استودیوی ضبط صدا</h2>
+<p>برای شروع ضبط، اجازه استفاده از میکروفون را بده.</p>
+<button class="green" onclick="startRec()">● شروع ضبط</button>
+<button class="red" onclick="stopRec()">■ توقف ضبط</button>
+<p id="status">آماده ضبط</p>
+<audio id="player" controls style="width:100%"></audio>
+<p class="small">فایل ضبط‌شده را می‌توانی پخش کنی. برای نگهداری دائمی، آن را در گوشی ذخیره کن.</p>
+</div>`);
+}
+async function startRec(){
 try{
-if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-throw new Error("میکروفون در این محیط پشتیبانی نمی‌شود.");
-}
-stream=await navigator.mediaDevices.getUserMedia({audio:true});
+let stream=await navigator.mediaDevices.getUserMedia({audio:true});
 chunks=[];
-let options={};
-if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";
-recorder=new MediaRecorder(stream,options);
+recorder=new MediaRecorder(stream);
 recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
 recorder.onstop=()=>{
-blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
-if(audioUrl)URL.revokeObjectURL(audioUrl);
-audioUrl=URL.createObjectURL(blob);
-$("audio").src=audioUrl;
-$("audio").style.display="block";
-setButtons(true);
-$("lesson").disabled=false;
-$("recordBtn").textContent="🎙️ شروع ضبط";
-$("status").textContent="ضبط تمام شد. صدایت را گوش کن.";
-clearInterval(tick);
+let blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+let url=URL.createObjectURL(blob);
+document.getElementById("player").src=url;
 stream.getTracks().forEach(t=>t.stop());
+document.getElementById("status").innerText="ضبط پایان یافت.";
 };
 recorder.start();
-$("lesson").disabled=true;
-$("recordBtn").textContent="■ توقف ضبط";
-$("status").textContent="در حال ضبط... با صدای طبیعی بخوان.";
-setButtons(false);
-timerStart();
+document.getElementById("status").innerText="در حال ضبط صدا...";
 }catch(e){
-$("status").textContent="خطا: "+e.message+" | اجازه میکروفون را در تنظیمات گوشی بررسی کن.";
+document.getElementById("status").innerText="دسترسی میکروفون داده نشد. مجوز میکروفون را بررسی کن.";
 }
 }
-function playAudio(){if(audioUrl)$("audio").play()}
-function openDB(){
-return new Promise((resolve,reject)=>{
-let request=indexedDB.open("SayehVoiceDB",1);
-request.onupgradeneeded=()=>request.result.createObjectStore("recordings",{keyPath:"id",autoIncrement:true});
-request.onsuccess=()=>resolve(request.result);
-request.onerror=()=>reject(request.error);
-});
+function stopRec(){
+if(recorder&&recorder.state!=="inactive")recorder.stop();
 }
-async function saveAudio(){
-if(!blob)return;
-try{
-db=db||await openDB();
-let tx=db.transaction("recordings","readwrite");
-tx.objectStore("recordings").add({lesson:current+1,title:lessons[current][0],date:new Date().toLocaleString("fa-IR"),audio:blob});
-tx.oncomplete=()=>{$("status").textContent="صدای جلسه ذخیره شد.";loadSaved()};
-}catch(e){$("status").textContent="ذخیره صدا انجام نشد: "+e.message}
-}
-async function loadSaved(){
-try{
-db=db||await openDB();
-let req=db.transaction("recordings","readonly").objectStore("recordings").getAll();
-req.onsuccess=()=>{
-let items=req.result;
-$("savedList").innerHTML="";
-if(!items.length){$("savedList").textContent="هنوز صدایی ذخیره نشده است.";return}
-items.reverse().forEach(item=>{
-let div=document.createElement("div");
-div.style.padding="10px";
-div.style.borderBottom="1px solid #ddd";
-let title=document.createElement("b");
-title.textContent="جلسه "+item.lesson+" - "+item.title;
-let date=document.createElement("div");
-date.textContent=item.date;
-let play=document.createElement("button");
-play.textContent="▶ پخش";
-play.onclick=()=>{
-let u=URL.createObjectURL(item.audio);
-let a=new Audio(u);
-a.onended=()=>URL.revokeObjectURL(u);
-a.play();
-};
-div.append(title,date,play);
-$("savedList").appendChild(div);
-});
-};
-}catch(e){$("savedList").textContent="ذخیره‌سازی در این دستگاه در دسترس نیست."}
-}
-loadLesson();
-updateProgress();
-loadSaved();
+home();
 </script>
 </body>
 </html>
