@@ -7,234 +7,386 @@
 <title>استاد فن بیان سایه</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial;line-height:2}
-header{background:#172554;color:white;padding:16px;text-align:center}
-header h2{margin:0}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#fff}
-button{border:0;border-radius:10px;padding:11px 15px;background:#1d4ed8;color:white;font-size:14px;font-family:inherit;cursor:pointer}
-button:active{opacity:.7}
-.back{background:#475569}
-.secondary{background:#64748b}
-.green{background:#15803d}
-.red{background:#b91c1c}
-main{padding:14px;max-width:750px;margin:auto}
-.card{background:white;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0000000c}
-h3{color:#1d4ed8}
-.lesson{display:block;width:100%;text-align:right;background:#fff;color:#172554;border:1px solid #dbeafe;margin:7px 0}
-input{padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-family:inherit;width:100%}
-.progress{background:#e2e8f0;border-radius:20px;height:12px;overflow:hidden}
-.bar{background:#16a34a;height:100%;width:0}
-.hidden{display:none}
+body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#172554,#1e40af);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:23px}
+header p{margin:5px 0 0;color:#dbeafe;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #0f172a10}
+h2{font-size:19px;margin:5px 0 12px}
+h3{font-size:16px;margin:12px 0 5px;color:#1d4ed8}
+p{margin:7px 0}
+button{border:0;border-radius:11px;padding:12px 15px;background:#1d4ed8;color:white;font:inherit;cursor:pointer;margin:4px}
+button.secondary{background:#e2e8f0;color:#172554}
+button.green{background:#15803d}
+button.red{background:#b91c1c}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{background:#eff6ff;border:1px solid #dbeafe;color:#172554;text-align:right;min-height:82px}
+.tile b{display:block;color:#1d4ed8}
 .small{font-size:12px;color:#64748b}
-footer{text-align:center;padding:20px;color:#64748b}
+.lesson{border-bottom:1px solid #e2e8f0;padding:10px 0}
+.lesson button{width:100%;text-align:right;background:#eff6ff;color:#172554}
+.bar{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.bar div{height:100%;background:#16a34a;width:0}
+.circle{width:150px;height:150px;border-radius:50%;background:#bfdbfe;margin:20px auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:bold;transition:transform 1s,background 1s}
+.circle.active{transform:scale(1.13);background:#93c5fd}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:5px 0;background:white;color:#172554}
+textarea{min-height:110px}
+.check{display:block;padding:8px;border-bottom:1px solid #e2e8f0}
+.check input{width:auto;margin-left:8px}
+.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:20px;padding:3px 9px;font-size:12px}
+footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
+.hidden{display:none}
+#content{padding-bottom:30px}
 </style>
 </head>
 <body>
 <header>
-<h2>🎙️ استاد فن بیان سایه</h2>
-<div>آموزش حرفه‌ای فن بیان و گویندگی</div>
+<h1>استاد فن بیان سایه</h1>
+<p>آموزش اصولی فن بیان، گویندگی و سخنوری</p>
 </header>
-<nav>
-<button class="back" onclick="goBack()">⬅ بازگشت</button>
-<button onclick="home()">🏠 صفحه اصلی</button>
-</nav>
-<main id="app"></main>
-<footer>استاد فن بیان سایه | آموزش تا نوروز</footer>
-
-<script>
-const modules=[
-["تنفس و کنترل نفس","تنفس شکمی، بازدم آرام، مدیریت هوا، جمله‌گویی با نفس، مکث تنفسی، ارزیابی تنفس"],
-["گرم‌کردن و پرورش صدا","آماده‌سازی صدا، لرزش لب، صدای م و ن، کشش واکه‌ها، تمرین طنین، مراقبت از صدا"],
-["تلفظ و بیان کلمات","تلفظ حروف، وضوح کلمات، تمرین زبان، کلمات دشوار، جمله‌خوانی، رفع اشتباهات"],
-["روانی و سرعت گفتار","شمرده‌گویی، کنترل سرعت، اتصال کلمات، حذف تکیه‌کلام، روان‌خوانی، ارزیابی گفتار"],
-["لحن و احساس","لحن دوستانه، لحن رسمی، لحن خبری، انتقال احساس، تغییر آهنگ صدا، تمرین لحن"],
-["مکث و تأکید","مکث کوتاه، مکث بلند، تأکید واژه‌ها، نشانه‌گذاری، جمله‌بندی، اجرای متن"],
-["اعتمادبه‌نفس","آمادگی ذهنی، شروع صحبت، مدیریت اضطراب، ارتباط چشمی، زبان بدن، تمرین اجرا"],
-["سخنرانی و صحبت جمعی","شروع سخنرانی، معرفی موضوع، ترتیب مطالب، مثال‌زدن، جمع‌بندی، سخنرانی کامل"],
-["گویندگی خبری","خواندن خبر، لحن خبری، تلفظ نام‌ها، انتقال اطلاعات، اجرای خبر، آزمون گویندگی"],
-["گویندگی تبلیغاتی","شناخت مخاطب، معرفی محصول، جلب توجه، بیان مزایا، دعوت به خرید، اجرای تبلیغ"],
-["ارتباط و مذاکره","گوش‌دادن مؤثر، گفت‌وگوی محترمانه، پاسخ مناسب، پرسیدن سؤال، مذاکره، تمرین مشتری"],
-["اجرای حرفه‌ای","آمادگی اجرا، اجرای زنده، کنترل اشتباه، ضبط نهایی، ارزیابی اجرا، آزمون پایانی"]
-];
-
-const tips=[
-"آرام و بدون فشار تمرین کن. کیفیت صدا مهم‌تر از بلندبودن آن است.",
-"در حالت راحت بنشین یا بایست و شانه‌ها را آزاد نگه دار.",
-"هر جمله را ابتدا آهسته بخوان و سپس با سرعت طبیعی تکرار کن.",
-"صدای خود را ضبط کن و به وضوح کلمات توجه کن.",
-"روی کلمات مهم تأکید کن و همه جمله را با یک آهنگ نخوان.",
-"مکث مناسب به شنونده فرصت درک مطلب می‌دهد.",
-"اشتباه‌کردن بخشی از یادگیری است؛ با آرامش ادامه بده.",
-"صحبت خود را با مقدمه، توضیح و نتیجه‌گیری مرتب کن.",
-"خبر را واضح، بی‌طرفانه و بدون عجله بخوان.",
-"در تبلیغ، صمیمی و قابل‌اعتماد صحبت کن.",
-"قبل از پاسخ‌دادن، خوب به صحبت مخاطب گوش بده.",
-"اجرای خود را ضبط و نقاط قابل بهبود را یادداشت کن."
-];
-
-const practices=[
-"سلام و عرض ادب خدمت شما همراهان عزیز. امروز با موضوع جدیدی در خدمت شما هستیم.",
-"من با تمرین روزانه می‌توانم مهارت صحبت‌کردن خود را بهتر کنم.",
-"خوب صحبت‌کردن یعنی انتقال روشن، درست و مؤثر پیام.",
-"فروش خوب نتیجه ارتباط خوب و اعتماد مشتری است."
-];
-
-let history=[];
-let current=0;
-let completed=JSON.parse(localStorage.getItem("sayeh_done")||"[]");
-let recordings=null;
-let recorder=null;
-let chunks=[];
-
-function save(){
-localStorage.setItem("sayeh_done",JSON.stringify(completed));
-}
-function page(html){
-history.push(current);
-current=html;
-document.getElementById("app").innerHTML=html;
-window.scrollTo(0,0);
-}
-function goBack(){
-if(history.length){
-current=history.pop();
-document.getElementById("app").innerHTML=current;
-}else home();
-}
-function home(){
-history=[];
-current=0;
-document.getElementById("app").innerHTML=`
+<main>
+<div id="home">
 <div class="card">
-<h2>سلام! به دوره آموزشی خوش آمدی 🎙️</h2>
-<p>از پایه تا اجرای حرفه‌ای همراهت هستیم.</p>
-<h3>پیشرفت دوره</h3>
-<div class="progress"><div class="bar" style="width:${completed.length/72*100}%"></div></div>
-<p>${completed.length} درس از ۷۲ درس تکمیل شده است.</p>
-<button onclick="showModules()">📚 شروع آموزش</button>
-<button class="secondary" onclick="practice()">✍️ متن‌های تمرینی</button>
-<button class="secondary" onclick="recorderPage()">🎤 ضبط صدا</button>
-<button class="secondary" onclick="words()">🔤 واژه‌های تمرینی</button>
-<button class="secondary" onclick="daily()">📅 برنامه روزانه</button>
-<button class="secondary" onclick="notes()">📝 نکات مهم</button>
+<h2>به دوره آموزشی خوش آمدید</h2>
+<p>در این برنامه قدم‌به‌قدم روی تنفس، تلفظ، وضوح صدا، لحن، خواندن متن و سخنرانی تمرین می‌کنید.</p>
+<div class="bar"><div id="progress"></div></div>
+<p class="small" id="progressText">پیشرفت دوره: ۰ از ۷۲ جلسه</p>
+</div>
+<div class="grid">
+<button class="tile" onclick="openPage('daily')">📅 <b>تمرین روزانه</b><span class="small">برنامه تمرین امروز</span></button>
+<button class="tile" onclick="openPage('breath')">🌬️ <b>تنفس صحیح</b><span class="small">تمرین همراه تایمر</span></button>
+<button class="tile" onclick="openPage('warm')">🎵 <b>گرم کردن صدا</b><span class="small">آماده‌سازی صدا</span></button>
+<button class="tile" onclick="openPage('pron')">👄 <b>آموزش تلفظ</b><span class="small">زبان، لب و فک</span></button>
+<button class="tile" onclick="openPage('tones')">🎭 <b>لحن و احساس</b><span class="small">اجرای متن با لحن</span></button>
+<button class="tile" onclick="openPage('record')">🎙️ <b>ضبط صدا</b><span class="small">ضبط و بازشنیدن</span></button>
+<button class="tile" onclick="openPage('poetry')">📖 <b>شعرخوانی</b><span class="small">تمرین مکث و آهنگ</span></button>
+<button class="tile" onclick="openPage('speech')">🗣️ <b>سخنرانی</b><span class="small">صحبت در جمع</span></button>
+<button class="tile" onclick="openPage('words')">🔤 <b>واژه‌های دشوار</b><span class="small">تمرین بیان واضح</span></button>
+<button class="tile" onclick="openPage('course')">🎓 <b>۷۲ جلسه آموزشی</b><span class="small">مسیر کامل یادگیری</span></button>
 </div>
 <div class="card">
-<h3>هدف امروز</h3>
-<p>حداقل ۳۰ دقیقه تمرین، خواندن یک متن و ضبط صدای خودت.</p>
+<h3>روش استفاده</h3>
+<p>هر روز یک جلسه را انتخاب کن. ابتدا توضیح را بخوان، سپس تمرین را با صدای طبیعی انجام بده و در پایان صدایت را ضبط و بررسی کن.</p>
+<p class="small">تمرین‌ها را آرام انجام بده. برای پایین آوردن صدا به گلو فشار نیاور. اگر درد، سرگیجه یا گرفتگی صدا داشتی، تمرین را متوقف کن.</p>
+</div>
+</div>
+
+<div id="content" class="hidden"></div>
+</main>
+<footer>استاد فن بیان سایه | آموزش و تمرین روزانه</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let completed=JSON.parse(localStorage.getItem('sayehDone')||'[]');
+let timer=null,recorder=null,chunks=[],recordedUrl=null;
+let pageStack=[];
+
+function save(){localStorage.setItem('sayehDone',JSON.stringify(completed));updateProgress()}
+function updateProgress(){
+$('progress').style.width=(completed.length/72*100)+'%';
+$('progressText').textContent='پیشرفت دوره: '+completed.length+' از ۷۲ جلسه';
+}
+function openPage(id){
+pageStack.push(id);
+render(id);
+}
+function back(){
+if(pageStack.length>1){pageStack.pop();render(pageStack[pageStack.length-1])}
+else{pageStack=[];$('content').classList.add('hidden');$('home').classList.remove('hidden')}
+}
+function render(id){
+$('home').classList.add('hidden');
+$('content').classList.remove('hidden');
+let pages={daily:dailyPage,breath:breathPage,warm:warmPage,pron:pronPage,tones:tonesPage,record:recordPage,poetry:poetryPage,speech:speechPage,words:wordsPage,course:coursePage};
+$('content').innerHTML='<button class="secondary" onclick="back()">⬅ بازگشت</button>'+(pages[id]||homePage)();
+window.scrollTo(0,0);
+}
+function homePage(){return ''}
+function dailyPage(){
+return `<div class="card"><h2>تمرین روزانه</h2><p>این برنامه را با آرامش و بدون عجله انجام بده. هر موردی را که تمام کردی علامت بزن.</p>
+<div id="dailyChecks">
+<label class="check"><input type="checkbox"> ۲ دقیقه نشستن آرام و تنظیم وضعیت بدن</label>
+<label class="check"><input type="checkbox"> ۳ دقیقه تنفس آرام و بدون حبس نفس</label>
+<label class="check"><input type="checkbox"> ۳ دقیقه گرم کردن ملایم صدا</label>
+<label class="check"><input type="checkbox"> ۳ دقیقه تمرین تلفظ واژه‌ها</label>
+<label class="check"><input type="checkbox"> ۵ دقیقه خواندن متن با لحن مشخص</label>
+<label class="check"><input type="checkbox"> ۲ دقیقه ضبط صدا و گوش دادن به آن</label>
+</div><p class="small">مدت پیشنهادی حدود ۱۸ دقیقه است. در صورت خستگی استراحت کن.</p>
+<button onclick="dailyDone()">ثبت تمرین امروز</button><p id="dailyMsg"></p></div>
+<div class="card"><h3>متن کوتاه امروز</h3><p>امروز فرصتی تازه برای یادگیری و بهتر صحبت کردن است. من آرام، روشن و شمرده صحبت می‌کنم. پیش از بیان هر فکر، آن را مرتب می‌کنم و سپس با اعتمادبه‌نفس توضیح می‌دهم.</p><button class="secondary" onclick="speakText('امروز فرصتی تازه برای یادگیری و بهتر صحبت کردن است. من آرام، روشن و شمرده صحبت می‌کنم.')">🔊 شنیدن متن</button></div>`;
+}
+function dailyDone(){
+let n=[...document.querySelectorAll('#dailyChecks input:checked')].length;
+$('dailyMsg').textContent='آفرین! '+n+' مورد از ۶ تمرین را انجام دادی.';
+}
+function breathPage(){
+return `<div class="card"><h2>تمرین تنفس آرام</h2>
+<p>هدف این تمرین، آگاهی از حرکت طبیعی شکم و پهلوها هنگام تنفس است؛ نه نفس عمیق اجباری.</p>
+<h3>روش انجام</h3><ol><li>صاف و راحت بنشین و شانه‌ها را رها کن.</li><li>یک دست را روی شکم بگذار.</li><li>از بینی آرام نفس بکش؛ حرکت ملایم شکم را حس کن.</li><li>آرام و بدون فشار بازدم را انجام بده.</li><li>نفس را حبس نکن و با ریتم راحت خودت ادامه بده.</li></ol>
+<div class="circle" id="breathCircle">آماده‌ای؟</div>
+<p id="breathStatus" style="text-align:center">برای شروع دکمه را بزن.</p>
+<div style="text-align:center"><button onclick="startBreath()">شروع ۵ چرخه</button><button class="secondary" onclick="stopBreath()">توقف</button></div>
+<p class="small">هر چرخه: دم آرام ۳ ثانیه و بازدم آرام ۴ ثانیه. اگر این زمان برایت راحت نیست، با ریتم طبیعی خودت انجام بده.</p></div>`;
+}
+function startBreath(){
+stopBreath();let cycle=0,phase=0;
+function step(){
+if(cycle>=5){$('breathStatus').textContent='تمرین تمام شد. چند لحظه عادی نفس بکش.';$('breathCircle').textContent='پایان';timer=null;return}
+let inhale=phase===0;
+let duration=inhale?3:4;
+$('breathStatus').textContent=inhale?'دم آرام از بینی':'بازدم آرام و بدون فشار';
+$('breathCircle').textContent=inhale?'دم':'بازدم';
+$('breathCircle').classList.toggle('active',inhale);
+let left=duration;
+$('breathCircle').textContent=(inhale?'دم ':'بازدم ')+left;
+timer=setInterval(()=>{
+left--;
+$('breathCircle').textContent=(inhale?'دم ':'بازدم ')+left;
+if(left<=0){clearInterval(timer);phase++;if(phase===2){phase=0;cycle++}step()}
+},1000);
+}
+step();
+}
+function stopBreath(){if(timer){clearInterval(timer);timer=null}$('breathStatus').textContent='تمرین متوقف شد.';if($('breathCircle'))$('breathCircle').textContent='آماده‌ای؟'}
+function warmPage(){
+return `<div class="card"><h2>گرم کردن صدا</h2><p>گرم کردن باید آرام و راحت باشد. صدای بلند یا فشار به گلو لازم نیست.</p>
+${warmItem('۱. رهاسازی فک','دهان را کمی باز کن. فک را بدون فشار چند بار آرام حرکت بده. سپس لب‌ها را شل کن.','۳۰ ثانیه')}
+${warmItem('۲. صدای مـمـم','لب‌ها را به نرمی روی هم بگذار و صدای «مممم» آرام تولید کن. لرزش ملایم لب‌ها را حس کن.','۴۵ ثانیه')}
+${warmItem('۳. واکه آ','با صدای راحت و معمولی بگو: آآآ. صدا را نکش و به گلو فشار نیاور.','۳۰ ثانیه')}
+${warmItem('۴. واکه‌های مختلف','به ترتیب و با فاصله بگو: آ، اِ، ای، اُ، او. هر کدام را واضح و آرام ادا کن.','۴۵ ثانیه')}
+${warmItem('۵. لرزش لب','لب‌ها را شل کن و با بازدم آرام لرزش ملایم ایجاد کن. اگر سخت بود، از تمرین قبلی استفاده کن.','۳۰ ثانیه')}
+${warmItem('۶. ترکیب هجاها','آرام بگو: ما، می، مو، لا، لی، لو، را، ری، رو. وضوح مهم‌تر از سرعت است.','۱ دقیقه')}
 </div>`;
 }
-function showModules(){
-page(`<div class="card"><h2>دوره آموزشی ۷۲ جلسه‌ای</h2><p>برای مشاهده درس‌ها، یک بخش را انتخاب کن.</p>
-${modules.map((m,i)=>`<button class="lesson" onclick="showLessons(${i})">${i+1}. ${m[0]} <span class="small">(${m[1].length} درس)</span></button>`).join("")}
-</div>`);
+function warmItem(title,desc,time){return `<div class="lesson"><h3>${title}</h3><p>${desc}</p><span class="tag">${time}</span></div>`}
+function pronPage(){
+let sounds=[
+['پ، ب، م','این صداها با دو لب ساخته می‌شوند. برای «پ» و «ب» لب‌ها بسته و سپس باز می‌شوند. در «م» لب‌ها بسته می‌مانند و هوا از بینی عبور می‌کند.','پا، بابا، ماه، ماما'],
+['ف، و','لب پایین به آرامی به دندان‌های بالایی نزدیک می‌شود. در «ف» جریان هوا شنیده می‌شود؛ در «و» صدای واک‌دار داریم.','فردا، وفا، واژه، وفور'],
+['ت، د، ن','نوک زبان به پشت دندان‌های بالایی یا ناحیه لثه نزدیک می‌شود. محل تماس را آرام و دقیق تمرین کن.','دانا، نادر، تن، دندان'],
+['س، ز، ش، ژ','زبان نزدیک ناحیه پشت دندان‌ها قرار می‌گیرد و مسیر باریکی برای عبور هوا می‌سازد. در «ش» و «ژ» محل تولید کمی عقب‌تر است.','ساده، زود، شادی، ژاله'],
+['ر، ل','برای «ل» نوک زبان به ناحیه پشت دندان‌های بالا تماس دارد. برای «ر» تماس کوتاه و لرزش طبیعی زبان لازم است؛ آن را به زور ایجاد نکن.','روشن، رهایی، لاله، راه'],
+['ک، گ','بخش عقب زبان به ناحیه نرم کام نزدیک می‌شود. صدا را از عقب دهان تولید کن، نه با فشار گلو.','کتاب، کودک، گفتار، نگاه'],
+['خ، غ','این دو صدا در بخش عقب دهان ساخته می‌شوند. جریان هوا باید طبیعی باشد؛ گلو را منقبض نکن.','خوب، خیال، غروب، باغ'],
+['چ، ج','بخش جلویی زبان به ناحیه پشت لثه نزدیک می‌شود و هوا به شکل کنترل‌شده آزاد می‌شود.','چابک، چشم، جوان، جای']
+];
+return `<div class="card"><h2>آموزش جایگاه تلفظ</h2><p>برای تلفظ واضح، زبان و لب‌ها باید هماهنگ باشند. جلوی آینه تمرین کن و به حرکت دهان توجه کن.</p>
+${sounds.map(s=>`<div class="lesson"><h3>${s[0]}</h3><p>${s[1]}</p><b>واژه‌های تمرینی:</b> ${s[2]}<p><button class="secondary" onclick="speakText('${s[2]}')">🔊 شنیدن واژه‌ها</button></p></div>`).join('')}
+<h3>روش تمرین هر صدا</h3><ol><li>اول صدای مورد نظر را آرام ادا کن.</li><li>سپس آن را در یک هجا تمرین کن.</li><li>بعد واژه را شمرده بخوان.</li><li>در پایان واژه را داخل یک جمله به کار ببر.</li></ol></div>`;
 }
-function showLessons(i){
-page(`<div class="card"><h2>${modules[i][0]}</h2>
-${modules[i][1].split("،").map((l,j)=>`<button class="lesson" onclick="lesson(${i},${j})">درس ${i*6+j+1}: ${l} ${completed.includes(i*6+j+1)?"✅":""}</button>`).join("")}
-</div>`);
+const toneData=[
+['صمیمی','با لحن گفت‌وگوی دوستانه، صدای راحت و گرم داشته باش. سرعت طبیعی باشد و در پایان جمله‌ها حالت پرسشی یا خشک ایجاد نکن.','سلام، خوشحالم که امروز اینجا هستید. می‌خواهم موضوعی جالب را با شما در میان بگذارم.'],
+['شاد','انرژی را کمی بیشتر کن، اما فریاد نزن. آهنگ صدا زنده باشد و واژه‌های مثبت را روشن‌تر ادا کن.','چه روز خوبی! امروز فرصت تازه‌ای داریم تا چیزهای جدید یاد بگیریم و لحظه‌های خوبی بسازیم.'],
+['غمگین','سرعت را کمی آرام‌تر کن. مکث‌ها طبیعی و معنی‌دار باشند. غم را با فشار یا صدای ساختگی نشان نده.','گاهی دلتنگی ما را به یاد لحظه‌هایی می‌اندازد که ارزش زیادی برایمان داشته‌اند.'],
+['جدی','شمرده و دقیق صحبت کن. مکث کوتاه پیش از نکته اصلی داشته باش و از شوخی و بالا و پایین رفتن بی‌دلیل صدا پرهیز کن.','موضوع امروز اهمیت زیادی دارد. برای رسیدن به نتیجه درست، باید با دقت فکر کنیم و مسئولانه تصمیم بگیریم.'],
+['هیجان‌زده','انرژی و تغییر آهنگ صدا را بیشتر کن. سرعت را کنترل کن تا کلمات واضح باقی بمانند.','خبر جالبی دارم! یک فرصت تازه پیش روی ما قرار گرفته و می‌توانیم از آن استفاده کنیم.'],
+['خبری','لحن متعادل، روشن و بی‌طرف داشته باش. نام‌ها و اطلاعات را واضح ادا کن و از اغراق احساسی دوری کن.','در خبر امروز، برنامه تازه‌ای برای توسعه خدمات شهری اعلام شد. جزئیات این برنامه در روزهای آینده منتشر می‌شود.'],
+['تبلیغاتی','اول ویژگی مهم را برجسته کن، سپس فایده آن را توضیح بده. لحن دعوت‌کننده باشد، نه اغراق‌آمیز.','برای انتخابی آگاهانه، کیفیت و خدمات را در کنار هم بررسی کنید. اطلاعات کامل محصول را دریافت کنید و سپس تصمیم بگیرید.'],
+['داستان‌گویی','برای شخصیت‌ها تفاوت ملایم در آهنگ صدا ایجاد کن. پیش از اتفاق مهم مکث کن و تصویر داستان را در ذهن شنونده بساز.','صبح زود بود. باد آرامی می‌وزید و مسافری از دور به سمت روستا می‌آمد. هیچ‌کس نمی‌دانست چه خبری با خود آورده است.'],
+['حماسی','با صدای راحت و محکم بخوان. روی واژه‌های کلیدی تأکید کن، اما فریاد نزن و به حنجره فشار وارد نکن.','راه پیشرفت با تلاش، دانایی و امید ساخته می‌شود. هر قدم کوچک می‌تواند آغاز یک تغییر بزرگ باشد.']
+];
+function tonesPage(){
+return `<div class="card"><h2>آموزش لحن و احساس</h2><p>هر متن را ابتدا معمولی بخوان. سپس طبق راهنما اجرا کن و ضبط خود را با اجرای اول مقایسه کن.</p>
+${toneData.map((t,i)=>`<div class="lesson"><h3>${t[0]}</h3><p>${t[1]}</p><blockquote>${t[2]}</blockquote><button class="secondary" onclick="speakText('${t[2]}')">🔊 شنیدن نمونه</button><button onclick="tonePractice(${i})">شروع تمرین این لحن</button></div>`).join('')}
+<div id="tonePractice"></div></div>`;
 }
-function lesson(i,j){
-let n=i*6+j+1;
-let topic=modules[i][1].split("،")[j];
-page(`<div class="card">
-<h2>درس ${n}: ${topic}</h2>
-<h3>هدف درس</h3>
-<p>در این درس با تمرین اصولی ${topic} مهارت گفتاری خود را تقویت می‌کنی.</p>
-<h3>توضیحات آموزشی</h3>
-<p>${tips[i]}</p>
-<h3>روش تمرین</h3>
-<ol>
-<li>متن را یک بار آرام بخوان.</li>
-<li>بار دوم با تلفظ واضح و طبیعی بخوان.</li>
-<li>بار سوم صدایت را ضبط کن.</li>
-<li>به مکث، سرعت و وضوح کلمات توجه کن.</li>
-</ol>
-<h3>متن تمرینی</h3>
-<p>${practices[(i+j)%practices.length]}</p>
-<h3>نکته استاد</h3>
-<p>تمرین کوتاه و منظم بهتر از تمرین طولانی و پراکنده است. به گلویت فشار نیاور.</p>
-<button class="green" onclick="markDone(${n})">✓ ثبت تکمیل درس</button>
-<button class="secondary" onclick="recorderPage()">🎤 ضبط تمرین</button>
-</div>`);
+function tonePractice(i){
+let t=toneData[i];
+$('tonePractice').innerHTML=`<div class="card"><h3>تمرین: ${t[0]}</h3><p>${t[1]}</p><h3>متن اجرا</h3><blockquote>${t[2]}</blockquote><p>هنگام اجرا به این موارد توجه کن:</p>
+<label class="check"><input type="checkbox"> سرعت مناسب و کنترل‌شده</label>
+<label class="check"><input type="checkbox"> تلفظ روشن و کامل</label>
+<label class="check"><input type="checkbox"> مکث در جای مناسب</label>
+<label class="check"><input type="checkbox"> تأکید روی واژه‌های مهم</label>
+<label class="check"><input type="checkbox"> لحن متناسب با مفهوم متن</label>
+<button class="secondary" onclick="speakText('${t[2]}')">🔊 شنیدن نمونه</button><button onclick="openPage('record')">🎙️ رفتن به ضبط صدا</button></div>`;
 }
-function markDone(n){
-if(!completed.includes(n)){completed.push(n);save();}
-alert("درس با موفقیت ثبت شد.");
-goBack();
+function recordPage(){
+return `<div class="card"><h2>ضبط و بررسی صدا</h2><p>برای ضبط، اجازه دسترسی به میکروفون را بده. این بخش در مرورگر امن مانند آدرس HTTPS بهتر کار می‌کند.</p>
+<button class="green" onclick="startRecording()">● شروع ضبط</button><button class="red" onclick="stopRecording()">■ پایان ضبط</button>
+<p id="recStatus">آماده ضبط</p><audio id="audioPlayback" controls style="width:100%"></audio>
+<h3>متن پیشنهادی ضبط</h3><p>من می‌توانم افکارم را روشن و منظم بیان کنم. با تمرین، مکث مناسب و تلفظ دقیق، پیام خود را بهتر به دیگران منتقل می‌کنم.</p>
+<button class="secondary" onclick="speakText('من می‌توانم افکارم را روشن و منظم بیان کنم. با تمرین، مکث مناسب و تلفظ دقیق، پیام خود را بهتر به دیگران منتقل می‌کنم.')">🔊 شنیدن متن</button>
+<h3>فرم ارزیابی صدای خودت</h3>
+<label>وضوح تلفظ از ۱ تا ۵</label><select id="r1"><option>۱</option><option>۲</option><option>۳</option><option>۴</option><option>۵</option></select>
+<label>کنترل سرعت از ۱ تا ۵</label><select id="r2"><option>۱</option><option>۲</option><option>۳</option><option>۴</option><option>۵</option></select>
+<label>تناسب لحن از ۱ تا ۵</label><select id="r3"><option>۱</option><option>۲</option><option>۳</option><option>۴</option><option>۵</option></select>
+<label>نکته‌ای که باید بهتر کنم</label><textarea id="rnote" placeholder="مثلاً مکث‌ها را بهتر کنم..."></textarea>
+<button onclick="saveReview()">ذخیره ارزیابی</button><p id="reviewMsg"></p>
+<p class="small">فایل ضبط در همین صفحه قابل پخش است. با بستن صفحه ممکن است از دست برود؛ اگر مرورگر امکان ذخیره فایل را نشان داد، آن را ذخیره کن.</p></div>`;
 }
-function practice(){
-page(`<div class="card"><h2>متن‌های تمرینی گویندگی</h2>
-${practices.map((p,i)=>`<div class="card"><h3>متن شماره ${i+1}</h3><p>${p}</p><button onclick="speak(${i})">🔊 شنیدن متن</button></div>`).join("")}
-</div>`);
-}
-function speak(i){
-speechSynthesis.cancel();
-speechSynthesis.speak(new SpeechSynthesisUtterance(practices[i]));
-}
-function words(){
-let w=["اعتمادبه‌نفس","ارتباط","توانایی","موفقیت","مسئولیت","تأثیرگذاری","کیفیت","مخاطب","مهارت","ارتباط مؤثر","شفافیت","پشتکار","فرصت","پیشرفت","ارائه","گفت‌وگو","احترام","انتخاب","اطمینان","همراهی"];
-page(`<div class="card"><h2>واژه‌های تمرینی</h2><p>هر کلمه را پنج بار واضح و شمرده بخوان.</p>${w.map(x=>`<div class="card"><h3>${x}</h3><button onclick="speakWord('${x}')">🔊 شنیدن</button></div>`).join("")}</div>`);
-}
-function speakWord(w){
-speechSynthesis.cancel();
-speechSynthesis.speak(new SpeechSynthesisUtterance(w));
-}
-function daily(){
-page(`<div class="card"><h2>برنامه تمرین روزانه</h2>
-<ul>
-<li>۵ دقیقه تنفس و کنترل هوا</li>
-<li>۵ دقیقه گرم‌کردن صدا</li>
-<li>۱۰ دقیقه تلفظ و فن بیان</li>
-<li>۱۰ دقیقه گویندگی و ضبط صدا</li>
-</ul>
-<p>پس از تمرین، درس مربوط را تکمیل کن.</p></div>`);
-}
-function notes(){
-page(`<div class="card"><h2>نکات طلایی فن بیان</h2>
-<ul>
-<li>آرام و واضح صحبت کن.</li>
-<li>از فریادزدن برای قوی‌کردن صدا پرهیز کن.</li>
-<li>در جای مناسب مکث کن.</li>
-<li>به شنونده توجه داشته باش.</li>
-<li>کلمات را کامل تلفظ کن.</li>
-<li>با صدای طبیعی و راحت صحبت کن.</li>
-<li>آب کافی بنوش و هنگام خستگی به صدا استراحت بده.</li>
-<li>تمرین را پیوسته انجام بده.</li>
-</ul></div>`);
-}
-function recorderPage(){
-page(`<div class="card"><h2>🎤 استودیوی ضبط صدا</h2>
-<p>برای شروع ضبط، اجازه استفاده از میکروفون را بده.</p>
-<button class="green" onclick="startRec()">● شروع ضبط</button>
-<button class="red" onclick="stopRec()">■ توقف ضبط</button>
-<p id="status">آماده ضبط</p>
-<audio id="player" controls style="width:100%"></audio>
-<p class="small">فایل ضبط‌شده را می‌توانی پخش کنی. برای نگهداری دائمی، آن را در گوشی ذخیره کن.</p>
-</div>`);
-}
-async function startRec(){
+async function startRecording(){
 try{
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('مرورگر از ضبط میکروفون پشتیبانی نمی‌کند یا صفحه امن نیست.');
 let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-chunks=[];
-recorder=new MediaRecorder(stream);
+chunks=[];recorder=new MediaRecorder(stream);
 recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
 recorder.onstop=()=>{
-let blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
-let url=URL.createObjectURL(blob);
-document.getElementById("player").src=url;
+let blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+if(recordedUrl)URL.revokeObjectURL(recordedUrl);
+recordedUrl=URL.createObjectURL(blob);
+$('audioPlayback').src=recordedUrl;
 stream.getTracks().forEach(t=>t.stop());
-document.getElementById("status").innerText="ضبط پایان یافت.";
+$('recStatus').textContent='ضبط آماده پخش است.';
 };
-recorder.start();
-document.getElementById("status").innerText="در حال ضبط صدا...";
-}catch(e){
-document.getElementById("status").innerText="دسترسی میکروفون داده نشد. مجوز میکروفون را بررسی کن.";
+recorder.start();$('recStatus').textContent='در حال ضبط...';
+}catch(e){$('recStatus').textContent='خطا: '+e.message+'؛ تنظیمات اجازه میکروفون را بررسی کن.'}
 }
+function stopRecording(){
+if(recorder&&recorder.state!=='inactive')recorder.stop();
 }
-function stopRec(){
-if(recorder&&recorder.state!=="inactive")recorder.stop();
+function saveReview(){
+let data={date:new Date().toLocaleDateString('fa-IR'),clarity:$('r1').value,speed:$('r2').value,tone:$('r3').value,note:$('rnote').value};
+localStorage.setItem('sayehReview',JSON.stringify(data));
+$('reviewMsg').textContent='ارزیابی ذخیره شد.';
 }
-home();
+function poetryPage(){
+return `<div class="card"><h2>تمرین شعرخوانی</h2><p>شعر را فقط بلند نخوان؛ مفهوم هر مصراع را درک کن. ابتدا آرام بخوان، سپس مکث و آهنگ را اضافه کن.</p>
+<h3>تمرین اول: مکث</h3><blockquote>به نام آن‌که جان را روشنی داد / دل انسان را راه زندگی داد</blockquote>
+<p>پس از هر بخش کوتاه مکث کن. مکث نباید آن‌قدر طولانی باشد که ارتباط جمله از بین برود.</p>
+<h3>تمرین دوم: تأکید</h3><p>واژه‌های مهم را انتخاب کن و فقط همان‌ها را کمی برجسته‌تر ادا کن. همه واژه‌ها را با شدت یکسان نخوان.</p>
+<h3>تمرین سوم: تغییر آهنگ</h3><p>یک مصراع را با لحن آرام، بار دوم با لحن امیدوار و بار سوم با لحن حماسیِ کنترل‌شده بخوان.</p>
+<button class="secondary" onclick="speakText('به نام آن‌که جان را روشنی داد، دل انسان را راه زندگی داد.')">🔊 شنیدن متن تمرینی</button></div>`;
+}
+function speechPage(){
+return `<div class="card"><h2>آموزش سخنرانی</h2>
+<h3>ساختار یک صحبت خوب</h3><ol><li><b>شروع:</b> با سلام و معرفی موضوع توجه شنونده را جلب کن.</li><li><b>بدنه:</b> سه نکته اصلی را به ترتیب توضیح بده.</li><li><b>مثال:</b> برای هر نکته یک نمونه ساده بیاور.</li><li><b>جمع‌بندی:</b> پیام اصلی را کوتاه تکرار کن.</li><li><b>پایان:</b> از شنوندگان تشکر کن.</li></ol>
+<h3>تمرین یک دقیقه‌ای</h3><p>درباره موضوعی که می‌شناسی یک دقیقه صحبت کن. صحبتت را با یک جمله معرفی موضوع شروع کن، سه نکته بگو و در پایان نتیجه بگیر.</p>
+<textarea id="speechText" placeholder="ابتدا طرح صحبت خود را اینجا بنویس..."></textarea>
+<button onclick="localStorage.setItem('sayehSpeech',$('speechText').value);alert('طرح سخنرانی ذخیره شد')">ذخیره طرح</button>
+<h3>نکات اجرا</h3><ul><li>با سرعت قابل فهم صحبت کن.</li><li>نگاهت را میان شنوندگان تقسیم کن.</li><li>دست‌ها را طبیعی حرکت بده.</li><li>اگر جمله‌ای را فراموش کردی، مکث کن و ادامه بده.</li></ul></div>`;
+}
+const words=['استقلال','استعداد','مسئولیت','خصوصیت','گزارشگر','پیشرفت','فرصت','ارتباط','اطمینان','استفاده','ضرورت','تأثیرگذار','قابل‌توجه','شخصیت','سرمایه‌گذاری','برنامه‌ریزی','دستاورد','خلاقیت','مشارکت','آگاهی'];
+function wordsPage(){
+return `<div class="card"><h2>واژه‌های دشوار و تمرین بیان</h2><p>هر واژه را سه بار بخوان: بار اول آرام، بار دوم شمرده و بار سوم در جمله.</p>
+${words.map(w=>`<div class="lesson"><b>${w}</b><button class="secondary" onclick="speakText('${w}')">🔊 شنیدن</button></div>`).join('')}
+<h3>جمله‌های تمرینی</h3>
+<p>استقلال فکری با آگاهی و مطالعه تقویت می‌شود.</p>
+<p>برنامه‌ریزی دقیق، مسیر پیشرفت را روشن‌تر می‌کند.</p>
+<p>ارتباط مؤثر به شنیدن خوب و بیان روشن نیاز دارد.</p>
+<button class="secondary" onclick="speakText('استقلال فکری با آگاهی و مطالعه تقویت می‌شود. برنامه‌ریزی دقیق، مسیر پیشرفت را روشن‌تر می‌کند. ارتباط مؤثر به شنیدن خوب و بیان روشن نیاز دارد.')">🔊 شنیدن جمله‌ها</button>
+<h3>تمرین سرعت و وضوح</h3><p>اول جمله‌ها را آهسته بخوان. فقط وقتی همه صداها واضح بودند، کمی سرعت را افزایش بده. هدف، سریع حرف زدن نیست؛ هدف، واضح حرف زدن است.</p></div>`;
+}
+const modules=[
+['آشنایی با فن بیان',['شناخت فن بیان','وضعیت صحیح بدن','آرامش هنگام صحبت','شناخت عادت‌های گفتاری','شنونده و ارتباط','ارزیابی اولیه']],
+['تنفس و پشتیبانی صدا',['تنفس آرام','شناخت حرکت شکم','هماهنگی دم و بازدم','بازدم کنترل‌شده','تنفس هنگام جمله','تمرین خواندن با نفس راحت']],
+['گرم کردن و مراقبت صدا',['رهاسازی فک','آرام‌سازی لب و زبان','صدای ملایم ممم','تمرین واکه‌ها','لرزش لب','پایان تمرین و استراحت']],
+['وضوح و تلفظ',['جایگاه لب‌ها','تلفظ پ و ب و م','تلفظ ت و د و ن','تلفظ س و ز و ش','تلفظ ر و ل','تلفظ ک و گ']],
+['واژه و جمله‌سازی',['شمرده‌گویی','بیان واژه‌های دشوار','اتصال واژه‌ها','جمله‌های کوتاه','تأکید روی واژه','خواندن جمله بلند']],
+['سرعت و مکث',['سرعت مناسب','مکث میان عبارت‌ها','مکث پیش از نکته مهم','پایان جمله','کنترل شتاب','تمرین متن پیوسته']],
+['لحن و احساس',['لحن صمیمی','لحن شاد','لحن آرام و اندیشمند','لحن جدی','لحن خبری','لحن هیجان‌انگیز']],
+['گویندگی و روایت',['خواندن خبر','روایت داستان','معرفی محصول','اجرای متن آموزشی','تغییر لحن شخصیت‌ها','جمع‌بندی و پایان‌بندی']],
+['شعر و متن ادبی',['درک مفهوم شعر','مکث در مصراع','تأکید واژه کلیدی','آهنگ شعر','خواندن نثر ادبی','اجرای شعر کامل']],
+['سخنرانی',['شروع سخنرانی','معرفی موضوع','ساختار سه نکته‌ای','مثال آوردن','ارتباط با شنونده','جمع‌بندی سخنرانی']],
+['اعتمادبه‌نفس و اجرا',['آمادگی پیش از اجرا','کنترل سرعت','مدیریت فراموشی متن','حضور در جمع','تمرین بداهه‌گویی','پاسخ روشن به پرسش']],
+['ارزیابی نهایی',['ضبط متن خبری','ضبط متن صمیمی','اجرای شعر','معرفی یک موضوع','سخنرانی کوتاه','ارزیابی پیشرفت']]
+];
+function coursePage(){
+return `<div class="card"><h2>دوره ۷۲ جلسه‌ای فن بیان</h2><p>هر بخش شامل شش جلسه است. برای هر جلسه، توضیح و تمرین اختصاصی در نظر گرفته شده است.</p>
+${modules.map((m,i)=>`<div class="lesson"><h3>بخش ${i+1}: ${m[0]}</h3>${m[1].map((l,j)=>{let n=i*6+j+1;return `<button class="secondary" onclick="lessonPage(${n})">${completed.includes(n)?'✅':'▫️'} جلسه ${n}: ${l}</button>`}).join('')}</div>`).join('')}
+</div><div class="card"><button class="red" onclick="if(confirm('تمام علامت‌های پیشرفت پاک شود؟')){completed=[];save();render('course')}">پاک کردن پیشرفت دوره</button></div>`;
+}
+function lessonPage(n){
+let i=Math.floor((n-1)/6),j=(n-1)%6,m=modules[i],name=m[1][j];
+let explanations=[
+'هدف این جلسه شناخت مهارت و مشاهده عادت‌های گفتاری خودت است. ابتدا یک متن کوتاه را بخوان و به وضوح، سرعت و مکث‌ها توجه کن.',
+'بدن راحت و متعادل به صحبت کمک می‌کند. شانه‌ها را رها کن، سر را در وضعیت طبیعی نگه دار و بدون خشکی بایست یا بنشین.',
+'پیش از صحبت چند لحظه آرام باش. نفس طبیعی بکش و با سرعتی شروع کن که بتوانی واژه‌ها را واضح ادا کنی.',
+'به صدای خودت گوش بده و یک ویژگی قابل بهبود انتخاب کن. قرار نیست همه چیز را در یک روز تغییر بدهی.',
+'هنگام صحبت، واکنش شنونده را در نظر بگیر. جمله‌ها را روشن و با واژه‌های قابل فهم بیان کن.',
+'یک متن کوتاه ضبط کن و وضوح، سرعت و مکث را بررسی کن. یک نقطه قوت و یک مورد برای تمرین یادداشت کن.',
+'نفس را آرام و طبیعی بکش. شانه‌ها را بالا نده و برای پر کردن ریه‌ها به خودت فشار نیاور.',
+'یک دست را روی شکم بگذار و حرکت طبیعی آن را هنگام دم و بازدم حس کن. تنفس باید راحت باشد.',
+'دم و بازدم را بدون حبس نفس هماهنگ کن. هنگام گفتن جمله، اجازه بده هوا به شکل طبیعی خارج شود.',
+'یک جمله کوتاه را در یک بازدم راحت بگو. جمله را تا آخر با فشار ادامه نده.',
+'پیش از شروع جمله نفس راحت بکش و در محل مناسب مکث کن. برای جمله بعدی دوباره نفس طبیعی بگیر.',
+'متنی کوتاه را بخوان و هرجا نیاز به نفس داری مکث طبیعی داشته باش. نفس را نگه ندار.',
+'فک و شانه را رها کن و دهان را به اندازه راحت باز کن. حرکات باید ملایم باشند.',
+'لب‌ها را آرام جمع و باز کن. زبان را بدون کشش یا فشار در دهان حرکت بده.',
+'لب‌ها را ببند و صدای آرام «مممم» بساز. اگر احساس فشار کردی، شدت صدا را کمتر کن.',
+'واکه‌های آ، اِ، ای، اُ و او را جداگانه با صدای راحت ادا کن.',
+'لرزش ملایم لب را با هوای آرام امتحان کن. اگر انجام آن سخت است، به صدای ممم برگرد.',
+'با صدای راحت تمرین را تمام کن و چند لحظه سکوت کن. از فریاد زدن یا صاف کردن مکرر گلو پرهیز کن.',
+'برای هر صدا جایگاه زبان و لب را مشاهده کن. آینه می‌تواند به دیدن حرکت دهان کمک کند.',
+'پ و ب با دو لب و م با بسته بودن لب‌ها و جریان هوای بینی تولید می‌شوند. هجاها را آرام تمرین کن.',
+'نوک زبان را نزدیک پشت دندان‌های بالایی قرار بده و ت، د و ن را در واژه‌ها تمرین کن.',
+'س و ز و ش را با عبور طبیعی هوا تمرین کن. دندان‌ها را محکم روی هم فشار نده.',
+'برای ل تماس نوک زبان را تمرین کن. ر را طبیعی ادا کن و زبان را به زور نلرزان.',
+'ک و گ با بخش عقب زبان تولید می‌شوند. صدا را بدون انقباض گلو تمرین کن.',
+'یک واژه را شمرده ادا کن و هر بخش آن را واضح نگه دار. سرعت را بعداً افزایش بده.',
+'واژه دشوار را بخش‌بندی کن، سپس به شکل کامل و در جمله بخوان.',
+'بین واژه‌ها اتصال طبیعی ایجاد کن، اما انتهای کلمات را حذف نکن.',
+'یک جمله کوتاه انتخاب کن و آن را با وضوح کامل بخوان.',
+'یک واژه مهم را در جمله برجسته کن و بقیه جمله را طبیعی نگه دار.',
+'جمله بلند را به چند عبارت معنایی تقسیم کن و در محل مناسب مکث کن.',
+'متن را با سرعتی بخوان که شنونده بتواند همه واژه‌ها را درک کند.',
+'پس از هر عبارت معنایی مکث کوتاهی داشته باش. مکث باید به فهم کمک کند.',
+'پیش از نکته اصلی مکث کوتاهی کن تا شنونده برای شنیدن آن آماده شود.',
+'پایان جمله را کامل ادا کن و صدایت را ناگهان رها نکن.',
+'یک متن را ابتدا آهسته و سپس با سرعت طبیعی بخوان. وضوح را حفظ کن.',
+'یک متن پیوسته بخوان و مکث‌ها را بر اساس معنی انتخاب کن.',
+'متن صمیمی را با صدای راحت و آهنگ طبیعی اجرا کن.',
+'در متن شاد انرژی و تنوع آهنگ را بیشتر کن، بدون فریاد زدن.',
+'متن آرام را با سرعت متعادل و مکث‌های معنی‌دار بخوان.',
+'در متن جدی، واژه‌های مهم را روشن و محکم ادا کن.',
+'خبر را بی‌طرف، دقیق و بدون اغراق احساسی بخوان.',
+'هیجان را با آهنگ صدا نشان بده و مراقب وضوح کلمات باش.',
+'خبر کوتاهی انتخاب کن و نام‌ها و اعداد را شمرده و بی‌طرف بخوان.',
+'در داستان، مکث و آهنگ را متناسب با اتفاقات تغییر بده.',
+'یک محصول فرضی را معرفی کن؛ ویژگی و فایده را جداگانه توضیح بده.',
+'متن آموزشی را با ترتیب منطقی و سرعت قابل فهم اجرا کن.',
+'برای شخصیت‌های داستان تفاوت ملایم در آهنگ صدا ایجاد کن.',
+'متن را با پایان‌بندی روشن و مکث مناسب تمام کن.',
+'مفهوم شعر را پیش از خواندن درک کن و احساس اصلی آن را مشخص کن.',
+'در پایان هر مصراع مکث طبیعی داشته باش و ارتباط معنی را حفظ کن.',
+'واژه کلیدی هر مصراع را انتخاب کن و با تأکید ملایم بخوان.',
+'آهنگ شعر را با ساختار و معنی آن هماهنگ کن.',
+'نثر ادبی را با وضوح و مکث‌های متناسب بخوان.',
+'یک شعر کوتاه را ضبط کن و به مکث، وضوح و آهنگ آن گوش بده.',
+'با سلام و معرفی کوتاه موضوع، سخنرانی را آغاز کن.',
+'موضوع را در یک جمله ساده معرفی کن تا شنونده بداند قرار است چه بشنود.',
+'سه نکته اصلی را به ترتیب بیان کن و از پراکنده‌گویی پرهیز کن.',
+'برای هر نکته یک مثال روشن و کوتاه بیاور.',
+'با شنوندگان ارتباط چشمی طبیعی برقرار کن و با آن‌ها صحبت کن، نه اینکه فقط متن بخوانی.',
+'در پایان، پیام اصلی را خلاصه کن و صحبت را روشن تمام کن.',
+'پیش از اجرا متن و هدف خود را مرور کن و چند لحظه آرام باش.',
+'سرعت را کنترل کن و برای روشن شدن مفهوم مکث کن.',
+'اگر بخشی را فراموش کردی، مکث کن و با جمله بعدی ادامه بده.',
+'در جمع، وضعیت بدنی راحت و نگاه طبیعی داشته باش.',
+'درباره یک موضوع آشنا بدون متن از پیش نوشته‌شده صحبت کن.',
+'به یک پرسش گوش بده، نکته اصلی آن را بفهم و پاسخ کوتاه و روشن بده.',
+'یک متن خبری کوتاه را با وضوح و بی‌طرفی ضبط کن.',
+'یک متن صمیمی را با آهنگ طبیعی ضبط و بررسی کن.',
+'یک شعر را با توجه به معنی و مکث اجرا کن.',
+'موضوعی را در یک دقیقه معرفی کن و یک مثال بیاور.',
+'یک سخنرانی کوتاه با شروع، سه نکته و جمع‌بندی اجرا کن.',
+'ضبط‌های قبلی و جدید را مقایسه کن و پیشرفت و موضوع تمرین بعدی را یادداشت کن.'
+];
+let practice=[
+'تمرین عملی: یک متن ۳۰ ثانیه‌ای بخوان. سپس یک بار دیگر اجرا کن و تفاوت را یادداشت کن.',
+'تمرین عملی: وضعیت بدن را تنظیم کن و یک جمله را بدون بالا بردن شانه‌ها بیان کن.',
+'تمرین عملی: پیش از سه جمله کوتاه مکث کن و با آرامش شروع کن.',
+'تمرین عملی: صدای خود را ضبط کن و یک ویژگی گفتاری را برای بهبود انتخاب کن.',
+'تمرین عملی: یک موضوع ساده را طوری توضیح بده که یک کودک هم مفهوم آن را بفهمد.',
+'تمرین عملی: صدایت را گوش کن و یک نقطه قوت و یک نکته قابل اصلاح بنویس.'
+];
+return `<div class="card"><span class="tag">بخش ${i+1} از ۱۲</span><h2>جلسه ${n}: ${name}</h2><h3>هدف درس</h3><p>${explanations[n-1]}</p><h3>روش انجام تمرین</h3><ol><li>توضیحات را با دقت بخوان.</li><li>تمرین را آرام و بدون فشار انجام بده.</li><li>یک نمونه از اجرای خودت ضبط کن.</li><li>به صدای ضبط‌شده گوش بده و یک نکته یادداشت کن.</li></ol><h3>تمرین عملی</h3><p>${practice[j]}</p><textarea id="lessonNote" placeholder="یادداشت من از این جلسه..."></textarea><button class="secondary" onclick="localStorage.setItem('lessonNote${n}',$('lessonNote').value);alert('یادداشت ذخیره شد')">ذخیره یادداشت</button><button class="green" onclick="markDone(${n})">${completed.includes(n)?'جلسه انجام شده ✓':'ثبت پایان جلسه'}</button><p id="lessonMsg"></p></div>`;
+}
+function markDone(n){
+if(!completed.includes(n))completed.push(n);
+save();$('lessonMsg').textContent='جلسه '+n+' ثبت شد. آفرین!';
+}
+function speakText(t){
+if(!('speechSynthesis' in window)){alert('پخش گفتار در این مرورگر پشتیبانی نمی‌شود.');return}
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.85;
+speechSynthesis.speak(u);
+}
+window.addEventListener('popstate',()=>{if(pageStack.length)back()});
+history.pushState({sayeh:true},'','#home');
+updateProgress();
 </script>
 </body>
 </html>
+
