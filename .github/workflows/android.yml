@@ -25,14 +25,20 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: نصب وابستگی‌ها
+      - name: آماده‌سازی فایل‌های برنامه
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cp alarm.bundle.js www/alarm.bundle.js
+
+      - name: نصب Capacitor
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
 
-      - name: آماده‌سازی پروژه
+      - name: آماده‌سازی اندروید
         run: |
-          npx cap init "استاد فن بیان سایه" "com.sayeh.fanbayan" --web-dir=.
+          npx cap init "استاد فن بیان سایه" "com.sayeh.fanbayan" --web-dir=www
           npx cap add android
           npx cap sync android
 
