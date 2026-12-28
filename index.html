@@ -621,5 +621,39 @@ renderWeeks();
   }
 })();
 </script>
+<div class="card" id="alarmCard">
+  <h2>⏰ زنگ تمرین روزانه</h2>
+
+  <p>زمان شروع کلاس فن بیان را انتخاب کن.</p>
+
+  <label>ساعت یادآوری:</label>
+  <input
+    type="time"
+    id="alarmTime"
+    value="19:00"
+    style="width:100%;padding:14px;
+    font-size:20px;margin:12px 0;
+    border:1px solid #ccc;border-radius:10px"
+  >
+
+  <label>
+    <input type="checkbox" id="alarmEnabled" checked>
+    فعال بودن یادآوری
+  </label>
+
+  <p class="small">
+    شنبه تا پنجشنبه؛ جمعه استراحت
+  </p>
+
+  <button onclick="saveVoiceAlarm()">
+    ذخیره و فعال‌سازی زنگ
+  </button>
+
+  <p id="alarmStatus" class="small">
+    زنگ هنوز تنظیم نشده است.
+  </p>
+</div>
+
+<script src="./alarm.bundle.js"></script>
 </body>
 </html>
